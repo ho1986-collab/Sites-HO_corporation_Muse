@@ -2,51 +2,71 @@
   {
     "nome": "A Minha Quinta",
     "tipo": "Livro de colorir",
-    "preco": 6.35
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/5Z2B4NHM78ELG"
   },
   {
     "nome": "Animais Selvagens",
     "tipo": "Livro de colorir",
-    "preco": 6.35
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/DTC57RHY3VELC"
   },
   {
     "nome": "Halloween",
     "tipo": "Livro de colorir",
-    "preco": 6.35
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/X2AP6QE4L6TYG"
   },
   {
     "nome": "Animais Aquáticos",
     "tipo": "Livro de colorir",
-    "preco": 6.35
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/JXFYU3YVUGZAE"
   },
   {
     "nome": "Os Meus Carros",
     "tipo": "Livro de colorir",
-    "preco": 10.0
+    "preco": 10.0,
+    "lingua": "PT",
+    "paypal": null
   },
   {
     "nome": "Histórias de Jubatus — 1ª",
     "tipo": "História infantil",
-    "preco": 4.49
+    "preco": 4.49,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/W3DZG6QLR2MJG"
   },
   {
     "nome": "Histórias de Jubatus — 2ª",
     "tipo": "História infantil",
-    "preco": 4.49
+    "preco": 4.49,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/YXQX8AFBM6EEJ"
   },
   {
     "nome": "Histórias de Jubatus — 3ª",
     "tipo": "História infantil",
-    "preco": 4.49
+    "preco": 4.49,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/7ZDWANGJCMM2Y"
   },
   {
     "nome": "Histórias de Jubatus — 4ª",
     "tipo": "História infantil",
-    "preco": 10.6
+    "preco": 10.6,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/VLRQ4DLRL7CB8"
   },
   {
-    "nome": "Pack por língua",
+    "nome": "Pack Português",
     "tipo": "Pack digital",
-    "preco": 19.05
+    "preco": 19.05,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/4J4C34TC4ZYDG"
   }
 ]
