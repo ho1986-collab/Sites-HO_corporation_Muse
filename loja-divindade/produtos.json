@@ -191,9 +191,10 @@
   {
     "nome": "Pack Livros de Colorir — Português",
     "tipo": "Pack digital",
-    "preco": 19.05,
+    "preco": 29.95,
     "lingua": "PT",
-    "paypal": "https://www.paypal.com/ncp/payment/4J4C34TC4ZYDG"
+    "paypal": "https://www.paypal.com/ncp/payment/4J4C34TC4ZYDG",
+    "nota_preco": "+ imposto no checkout PayPal"
   },
   {
     "nome": "Pack Livros de Colorir — Alemão",
