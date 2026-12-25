@@ -1,0 +1,52 @@
+[
+  {
+    "nome": "A Minha Quinta",
+    "tipo": "Livro de colorir",
+    "preco": 6.35
+  },
+  {
+    "nome": "Animais Selvagens",
+    "tipo": "Livro de colorir",
+    "preco": 6.35
+  },
+  {
+    "nome": "Halloween",
+    "tipo": "Livro de colorir",
+    "preco": 6.35
+  },
+  {
+    "nome": "Animais Aquáticos",
+    "tipo": "Livro de colorir",
+    "preco": 6.35
+  },
+  {
+    "nome": "Os Meus Carros",
+    "tipo": "Livro de colorir",
+    "preco": 10.0
+  },
+  {
+    "nome": "Histórias de Jubatus — 1ª",
+    "tipo": "História infantil",
+    "preco": 4.49
+  },
+  {
+    "nome": "Histórias de Jubatus — 2ª",
+    "tipo": "História infantil",
+    "preco": 4.49
+  },
+  {
+    "nome": "Histórias de Jubatus — 3ª",
+    "tipo": "História infantil",
+    "preco": 4.49
+  },
+  {
+    "nome": "Histórias de Jubatus — 4ª",
+    "tipo": "História infantil",
+    "preco": 10.6
+  },
+  {
+    "nome": "Pack por língua",
+    "tipo": "Pack digital",
+    "preco": 19.05
+  }
+]
