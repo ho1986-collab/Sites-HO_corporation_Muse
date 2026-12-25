@@ -1,45 +1,17 @@
 [
   {
-    "nome": "A Minha Quinta",
-    "tipo": "Livro de colorir",
-    "preco": 6.35,
-    "lingua": "PT",
-    "paypal": "https://www.paypal.com/ncp/payment/5Z2B4NHM78ELG"
-  },
-  {
-    "nome": "Animais Selvagens",
-    "tipo": "Livro de colorir",
-    "preco": 6.35,
-    "lingua": "PT",
-    "paypal": "https://www.paypal.com/ncp/payment/DTC57RHY3VELC"
-  },
-  {
-    "nome": "Halloween",
-    "tipo": "Livro de colorir",
-    "preco": 6.35,
-    "lingua": "PT",
-    "paypal": "https://www.paypal.com/ncp/payment/X2AP6QE4L6TYG"
-  },
-  {
-    "nome": "Animais Aquáticos",
-    "tipo": "Livro de colorir",
-    "preco": 6.35,
-    "lingua": "PT",
-    "paypal": "https://www.paypal.com/ncp/payment/JXFYU3YVUGZAE"
-  },
-  {
-    "nome": "Os Meus Carros",
-    "tipo": "Livro de colorir",
-    "preco": 10.0,
-    "lingua": "PT",
-    "paypal": null
-  },
-  {
     "nome": "Histórias de Jubatus — 1ª",
     "tipo": "História infantil",
     "preco": 4.49,
     "lingua": "PT",
     "paypal": "https://www.paypal.com/ncp/payment/W3DZG6QLR2MJG"
+  },
+  {
+    "nome": "Histórias de Jubatus — 1ª",
+    "tipo": "História infantil",
+    "preco": 4.49,
+    "lingua": "DE",
+    "paypal": "https://www.paypal.com/ncp/payment/S36CNZWPQTHNU"
   },
   {
     "nome": "Histórias de Jubatus — 2ª",
@@ -63,10 +35,206 @@
     "paypal": "https://www.paypal.com/ncp/payment/VLRQ4DLRL7CB8"
   },
   {
-    "nome": "Pack Português",
+    "nome": "Animais Selvagens",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/DTC57RHY3VELC"
+  },
+  {
+    "nome": "Animais Selvagens",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "DE",
+    "paypal": "https://www.paypal.com/ncp/payment/6TYPLK3K6VSAN"
+  },
+  {
+    "nome": "Animais Selvagens",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "ES",
+    "paypal": "https://www.paypal.com/ncp/payment/QMZWPHXVGGXTA"
+  },
+  {
+    "nome": "Animais Selvagens",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "FR",
+    "paypal": "https://www.paypal.com/ncp/payment/MDKZ387BDC4VW"
+  },
+  {
+    "nome": "Animais Selvagens",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "IT",
+    "paypal": "https://www.paypal.com/ncp/payment/S6BSKQNF6QRE2"
+  },
+  {
+    "nome": "Animais Selvagens",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "EN",
+    "paypal": "https://www.paypal.com/ncp/payment/8XLBHZN7C24UC"
+  },
+  {
+    "nome": "Animais Aquáticos — 1ª edição",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/T6Y3GCD4DC9HW"
+  },
+  {
+    "nome": "Animais Aquáticos — 1ª edição",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "EN",
+    "paypal": "https://www.paypal.com/ncp/payment/NJBTN9C3W2MTS"
+  },
+  {
+    "nome": "Animais Aquáticos — 2ª edição",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/JXFYU3YVUGZAE"
+  },
+  {
+    "nome": "A Minha Quinta",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/5Z2B4NHM78ELG"
+  },
+  {
+    "nome": "A Minha Quinta",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "DE",
+    "paypal": "https://www.paypal.com/ncp/payment/DL9HYSJR2SBR8"
+  },
+  {
+    "nome": "A Minha Quinta",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "ES",
+    "paypal": "https://www.paypal.com/ncp/payment/ADKVK7TU4MBSL"
+  },
+  {
+    "nome": "A Minha Quinta",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "FR",
+    "paypal": "https://www.paypal.com/ncp/payment/7PJ4Q7B8DG4ES"
+  },
+  {
+    "nome": "A Minha Quinta",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "IT",
+    "paypal": "https://www.paypal.com/ncp/payment/5RRFALBEHMX6W"
+  },
+  {
+    "nome": "A Minha Quinta",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "EN",
+    "paypal": "https://www.paypal.com/ncp/payment/DCF4AZP5CYMK4"
+  },
+  {
+    "nome": "Halloween",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "PT",
+    "paypal": "https://www.paypal.com/ncp/payment/X2AP6QE4L6TYG"
+  },
+  {
+    "nome": "Halloween",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "DE",
+    "paypal": "https://www.paypal.com/ncp/payment/U3FH6D8KN2Z7U"
+  },
+  {
+    "nome": "Halloween",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "ES",
+    "paypal": "https://www.paypal.com/ncp/payment/AMUPJPPZL9JFS"
+  },
+  {
+    "nome": "Halloween",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "FR",
+    "paypal": "https://www.paypal.com/ncp/payment/BTHA6YPUF7842"
+  },
+  {
+    "nome": "Halloween",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "IT",
+    "paypal": "https://www.paypal.com/ncp/payment/HEX9P2NUY38SG"
+  },
+  {
+    "nome": "Halloween",
+    "tipo": "Livro de colorir",
+    "preco": 6.35,
+    "lingua": "EN",
+    "paypal": "https://www.paypal.com/ncp/payment/7XVX68JN927VN"
+  },
+  {
+    "nome": "Os Meus Carros",
+    "tipo": "Livro de colorir",
+    "preco": 10.0,
+    "lingua": "PT",
+    "paypal": null
+  },
+  {
+    "nome": "Pack Livros de Colorir — Português",
     "tipo": "Pack digital",
     "preco": 19.05,
     "lingua": "PT",
     "paypal": "https://www.paypal.com/ncp/payment/4J4C34TC4ZYDG"
+  },
+  {
+    "nome": "Pack Livros de Colorir — Alemão",
+    "tipo": "Pack digital",
+    "preco": 19.05,
+    "lingua": "DE",
+    "paypal": "https://www.paypal.com/ncp/payment/SC69KKELZ64JE"
+  },
+  {
+    "nome": "Pack Livros de Colorir — Espanhol",
+    "tipo": "Pack digital",
+    "preco": 19.05,
+    "lingua": "ES",
+    "paypal": "https://www.paypal.com/ncp/payment/XSJ7DTG3PU938"
+  },
+  {
+    "nome": "Pack Livros de Colorir — Francês",
+    "tipo": "Pack digital",
+    "preco": 19.05,
+    "lingua": "FR",
+    "paypal": "https://www.paypal.com/ncp/payment/FHJYTBTWPZXZ8"
+  },
+  {
+    "nome": "Pack Livros de Colorir — Italiano",
+    "tipo": "Pack digital",
+    "preco": 19.05,
+    "lingua": "IT",
+    "paypal": "https://www.paypal.com/ncp/payment/EV9PXXDJKMT3L"
+  },
+  {
+    "nome": "Pack Livros de Colorir — Inglês",
+    "tipo": "Pack digital",
+    "preco": 19.05,
+    "lingua": "EN",
+    "paypal": "https://www.paypal.com/ncp/payment/HEMKWEDKUXLPY"
+  },
+  {
+    "nome": "Pack Todos os Livros de Colorir (todas as línguas)",
+    "tipo": "Pack digital",
+    "preco": null,
+    "lingua": "TODAS",
+    "paypal": "https://www.paypal.com/ncp/payment/BQJSFH5BTX79Q"
   }
 ]
