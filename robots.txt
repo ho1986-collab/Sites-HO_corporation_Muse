@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ho1986-collab.github.io/Sites-HO_corporation_Muse/sitemap.xml
