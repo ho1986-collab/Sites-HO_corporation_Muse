@@ -194,7 +194,8 @@
     "preco": 29.95,
     "lingua": "PT",
     "paypal": "https://www.paypal.com/ncp/payment/4J4C34TC4ZYDG",
-    "nota_preco": "+ imposto no checkout PayPal"
+    "nota_preco": "29,95€ + imposto no checkout PayPal = 31,75€ total",
+    "preco_total": 31.75
   },
   {
     "nome": "Pack Livros de Colorir — Alemão",
@@ -227,14 +228,16 @@
   {
     "nome": "Pack Livros de Colorir — Inglês",
     "tipo": "Pack digital",
-    "preco": 19.05,
+    "preco": 25.4,
     "lingua": "EN",
-    "paypal": "https://www.paypal.com/ncp/payment/HEMKWEDKUXLPY"
+    "paypal": "https://www.paypal.com/ncp/payment/HEMKWEDKUXLPY",
+    "preco_total": 25.4,
+    "nota_preco": "25,40€ total"
   },
   {
-    "nome": "Pack Todos os Livros de Colorir (todas as línguas)",
+    "nome": "Pack Todos os Livros de Colorir (todas as línguas) — Coleção 2025",
     "tipo": "Pack digital",
-    "preco": null,
+    "preco": 133.34,
     "lingua": "TODAS",
     "paypal": "https://www.paypal.com/ncp/payment/BQJSFH5BTX79Q"
   }
