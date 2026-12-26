@@ -176,3 +176,10 @@ body.consultoria .card{border-color:#e3e3df;border-radius:18px}
 @media(max-width:640px){body.consultoria header{text-align:center}body.consultoria header .hero{grid-template-columns:1fr}body.consultoria header p{margin:.3rem auto 0}}
 
 .capa{max-width:220px;width:100%;border-radius:16px;display:block;margin:0 auto 12px}
+
+/* Capas dos packs: mosaico das capas reais dos livros incluídos */
+.capa-pack{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:260px;margin:0 auto 12px;padding:8px;background:linear-gradient(150deg,#ffb25e,#ff7d38);border-radius:18px;box-shadow:0 8px 22px rgba(180,90,20,.25)}
+.capa-pack img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:#fff}
+.capa-pack--3 img:first-child{grid-row:span 2;aspect-ratio:auto}
+.capa-pack--6{grid-template-columns:repeat(3,1fr);max-width:300px}
+.capa-pack figcaption{position:absolute;right:14px;bottom:14px;background:#161616;color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.06em;padding:.28rem .6rem;border-radius:999px}
