@@ -1,4 +1,150 @@
-body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a;background:#fff}header{padding:2rem;text-align:center;background:#111;color:#fff}header img{max-height:140px}main{max-width:900px;margin:auto;padding:2rem}h1{color:#f26522}.card{border:1px solid #eee;border-radius:12px;padding:1rem;margin:1rem 0}button{background:#f26522;color:#fff;border:0;padding:.7rem 1.2rem;border-radius:8px}footer{text-align:center;padding:2rem;color:#777}
+/* Grupo HO Corporation — redesign inspirado nos sites Canva de Hugo:
+   degradê azul-marinho → azul vivo, laranja de ação, cartões arredondados,
+   etiquetas em maiúsculas e botões em pílula. HO: escuro cósmico.
+   DIVINDADE: quente e infantil. Sem tema natalino permanente.
+   Logótipos originais intactos; este ficheiro só trata de apresentação. */
+:root{
+  --azul-marinho:#0a1e4a;
+  --azul-vivo:#1463e6;
+  --azul-claro:#4da3ff;
+  --laranja:#f26522;
+  --laranja-escuro:#c94a0e;
+  --tinta:#12233f;
+  --cinzento:#51627c;
+  --fundo:#eef4fd;
+  --cartao:#ffffff;
+  --borda:#d7e5f7;
+  --raio:24px;
+  --sombra:0 4px 14px rgba(10,30,74,.08),0 16px 40px rgba(20,99,230,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  margin:0;color:var(--tinta);line-height:1.65;font-size:17px;
+  background:
+    radial-gradient(900px 480px at 85% -120px,rgba(77,163,255,.20),transparent 60%),
+    radial-gradient(700px 420px at -10% 30%,rgba(242,101,34,.07),transparent 60%),
+    var(--fundo);
+  -webkit-font-smoothing:antialiased;
+}
+/* Etiquetas em maiúsculas (estilo Canva) */
+.eyebrow{
+  text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;font-weight:800;
+  margin:0 0 .4rem;
+}
+header .eyebrow{color:#ffb287}
+.card .eyebrow,main .eyebrow{color:var(--laranja-escuro)}
+/* Cabeçalho HO — escuro cósmico, degradê azul-marinho → azul vivo */
+header{
+  position:relative;overflow:hidden;text-align:center;color:#fff;
+  padding:3.2rem 1.25rem 2.8rem;
+  background:
+    radial-gradient(2px 2px at 12% 28%,rgba(255,255,255,.9),transparent 60%),
+    radial-gradient(1.5px 1.5px at 28% 68%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(2px 2px at 72% 22%,rgba(255,255,255,.85),transparent 60%),
+    radial-gradient(1.5px 1.5px at 86% 58%,rgba(255,255,255,.65),transparent 60%),
+    radial-gradient(1.5px 1.5px at 55% 82%,rgba(255,255,255,.55),transparent 60%),
+    radial-gradient(620px 340px at 80% -60px,rgba(77,163,255,.55),transparent 65%),
+    radial-gradient(520px 300px at 8% 115%,rgba(242,101,34,.35),transparent 65%),
+    linear-gradient(140deg,var(--azul-marinho) 0%,#0d3478 48%,var(--azul-vivo) 115%);
+  border-bottom:5px solid var(--laranja);
+  border-radius:0 0 36px 36px;
+}
+header img{
+  max-height:150px;max-width:min(70vw,320px);width:auto;height:auto;
+  background:#fff;border-radius:26px;padding:.65rem;
+  box-shadow:0 14px 36px rgba(4,16,44,.45);
+}
+header h1{color:#fff;margin:.7rem 0 .35rem}
+header p{color:#dbe9ff;max-width:660px;margin:.3rem auto 0;font-size:1.06rem}
+/* DIVINDADE — quente e infantil */
+body.divindade{
+  background:
+    radial-gradient(900px 480px at 85% -120px,rgba(255,183,71,.35),transparent 60%),
+    radial-gradient(700px 420px at -10% 30%,rgba(242,101,34,.14),transparent 60%),
+    #fff6ea;
+}
+body.divindade header{
+  background:
+    radial-gradient(10px 10px at 10% 24%,rgba(255,255,255,.28),transparent 65%),
+    radial-gradient(7px 7px at 88% 30%,rgba(255,255,255,.24),transparent 65%),
+    radial-gradient(8px 8px at 76% 78%,rgba(255,255,255,.20),transparent 65%),
+    radial-gradient(620px 340px at 82% -60px,rgba(255,214,120,.65),transparent 65%),
+    linear-gradient(140deg,#8a2b0e 0%,#d94f10 52%,#f59e0b 120%);
+  border-bottom-color:#8a2b0e;
+}
+body.divindade header p{color:#fff1de}
+body.divindade header .eyebrow{color:#ffe3b3}
+body.divindade .card{border-color:#f3ddba}
+body.divindade h1{color:#b23c0a}
+/* Conteúdo */
+main{max-width:980px;margin:0 auto;padding:2.2rem 1.25rem 3.2rem}
+h1{color:var(--azul-marinho);font-size:clamp(2rem,5.2vw,2.9rem);line-height:1.12;letter-spacing:-.02em;font-weight:850}
+h2{font-size:clamp(1.35rem,3.6vw,1.75rem);line-height:1.25;margin:.2rem 0 .6rem;letter-spacing:-.01em;color:var(--azul-marinho)}
+body.divindade h2{color:#8a2b0e}
+h3{font-size:1.16rem;line-height:1.3;margin:.2rem 0 .5rem}
+p{margin:.55rem 0}
+small{color:var(--cinzento)}
+strong{color:var(--tinta)}
+/* Cartões arredondados */
+.card{
+  background:var(--cartao);border:1.5px solid var(--borda);
+  border-radius:var(--raio);padding:1.55rem 1.65rem;margin:1.2rem 0;
+  box-shadow:var(--sombra);
+}
+.card img{max-width:100%;height:auto;border-radius:18px}
+#oferta-ancora{
+  border:2.5px solid var(--laranja);
+  background:linear-gradient(180deg,#fff4ec,#ffffff 70%);
+}
+#campanha-fim-de-ano{border-left:8px solid var(--laranja)}
+.card>strong,.card p>strong{font-size:1.4rem;color:var(--laranja-escuro)}
+/* Ligações e botões em pílula */
+a{color:var(--azul-vivo);text-decoration:none;font-weight:650}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+button{
+  background:linear-gradient(180deg,#ff7d38,var(--laranja));
+  color:#fff;border:0;padding:.9rem 1.7rem;border-radius:999px;
+  font:inherit;font-weight:800;cursor:pointer;letter-spacing:.04em;
+  text-transform:uppercase;font-size:.92rem;
+  box-shadow:0 8px 22px rgba(242,101,34,.38);
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+button:hover{background:linear-gradient(180deg,var(--laranja),var(--laranja-escuro));transform:translateY(-2px);box-shadow:0 12px 28px rgba(242,101,34,.45)}
+button:active{transform:translateY(0)}
+a>button{margin:.35rem .45rem .35rem 0}
+/* Formulários (simulador HO Energia) */
+label{display:block;font-weight:650;margin:1rem 0 .35rem}
+input,select,textarea{
+  width:100%;max-width:480px;padding:.85rem 1.1rem;font:inherit;
+  border:1.5px solid var(--borda);border-radius:16px;background:#fff;color:var(--tinta);
+}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(20,99,230,.35);outline-offset:1px;border-color:var(--azul-vivo)}
+/* Rodapé */
+footer{
+  text-align:center;padding:2.2rem 1.25rem;color:#c9dbf7;font-size:.95rem;
+  background:linear-gradient(140deg,var(--azul-marinho),#0d3478);
+  border-top:5px solid var(--laranja);border-radius:36px 36px 0 0;
+}
+footer a{color:#ffb287}
+body.divindade footer{background:linear-gradient(140deg,#8a2b0e,#b23c0a);color:#ffe9d2;border-top-color:#f59e0b}
+/* Mobile */
+@media (max-width:640px){
+  body{font-size:16px}
+  header{padding:2.3rem 1rem 2rem;border-radius:0 0 28px 28px}
+  header img{max-height:112px;border-radius:20px}
+  main{padding:1.5rem 1rem 2.5rem}
+  .card{padding:1.25rem 1.15rem;border-radius:20px}
+  button{width:100%;padding:1.05rem 1.2rem}
+  a>button{margin:.4rem 0}
+  footer{border-radius:28px 28px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  button{transition:none}
+}
+
 /* HO Energia — laranja/preto (inspirado Canva, sem Natal permanente) */
 body.energia{background:radial-gradient(900px 480px at 85% -120px,rgba(242,101,34,.22),transparent 60%),#fff8f2}
 body.energia header{background:radial-gradient(620px 340px at 82% -60px,rgba(242,101,34,.55),transparent 65%),linear-gradient(140deg,#141414 0%,#2b1a10 55%,#7a2d08 120%);border-bottom-color:var(--laranja)}
@@ -28,3 +174,5 @@ body.consultoria .card{border-color:#e3e3df;border-radius:18px}
 .faixa-laranja h2{color:#fff}
 .faixa-laranja a{color:#fff;text-decoration:underline}
 @media(max-width:640px){body.consultoria header{text-align:center}body.consultoria header .hero{grid-template-columns:1fr}body.consultoria header p{margin:.3rem auto 0}}
+
+.capa{max-width:220px;width:100%;border-radius:16px;display:block;margin:0 auto 12px}
