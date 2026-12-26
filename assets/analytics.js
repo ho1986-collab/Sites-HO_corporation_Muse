@@ -1,8 +1,6 @@
-// Analytics gratuito (GoatCounter) — preparado, ainda NÃO ativo.
-// Passo manual: criar conta gratuita em https://www.goatcounter.com
-// e substituir o código abaixo pelo código escolhido (ex.: 'hocorporation').
-// Enquanto estiver vazio, nada é carregado nem medido.
-window.GOATCOUNTER_CODE = '';
+// Analytics gratuito (GoatCounter) — ativo.
+// Conta: hocorporation (https://hocorporation.goatcounter.com)
+window.GOATCOUNTER_CODE = 'hocorporation';
 (function () {
   var code = window.GOATCOUNTER_CODE;
   if (!code) return;
