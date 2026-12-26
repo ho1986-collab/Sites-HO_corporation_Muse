@@ -184,9 +184,9 @@
   {
     "nome": "Os Meus Carros",
     "tipo": "Livro de colorir",
-    "preco": 10.0,
+    "preco": 6.35,
     "lingua": "PT",
-    "paypal": null
+    "paypal": "https://www.paypal.com/ncp/payment/VY7WYM3SWSQSA"
   },
   {
     "nome": "Pack Livros de Colorir — Português",
