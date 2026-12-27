@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestão HO (interno)</title><meta name="description" content="Painel interno do Grupo HO Corporation."><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../assets/style.css"><meta name="robots" content="noindex,nofollow"></head>
+<body class="ho"><header><p class="eyebrow">Uso interno</p><h1>Dashboard HO Corporation</h1><p>Visitas reais no GoatCounter; contactos, propostas e vendas registados manualmente aqui (ficam só neste navegador).</p></header><main>
+<section class="card"><h2>Visitas e eventos</h2><p>Dados reais de visitas, cliques PayPal, WhatsApp, simulador e pedidos:</p><p><a href="https://hocorporation.goatcounter.com" target="_blank" rel="noopener"><button>Abrir GoatCounter</button></a></p><small>Requer a conta de Hugo. Sem valores inventados nesta página.</small></section>
+<section class="grelha" id="cartoes"></section>
+<section class="card"><h2>Registar números do período</h2><form id="registo">
+<label>Empresa<select id="empresa"><option>DIVINDADE</option><option>HO Energia</option><option>HO Consultoria</option></select></label>
+<label>Contactos recebidos<input id="contactos" type="number" min="0" value="0"></label>
+<label>Propostas enviadas<input id="propostas" type="number" min="0" value="0"></label>
+<label>Vendas / clientes<input id="vendas" type="number" min="0" value="0"></label>
+<label>Receita registada (€)<input id="receita" type="number" min="0" step="0.01" value="0"></label>
+<p><button type="submit">Guardar neste navegador</button> <button type="button" id="exportar">Exportar CSV</button></p></form>
+<small>Estes dados não saem do dispositivo. Para registo partilhado, usar a folha de leads indicada em docs/processo-comercial.md.</small></section>
+<p><a href="../pedidos/">Página de pedidos</a> · <a href="../autores/">Autores</a> · <a href="../">← Início</a></p>
+</main><script>
+var CHAVE='ho-dashboard-v1';
+function ler(){try{return JSON.parse(localStorage.getItem(CHAVE))||{}}catch(e){return{}}}
+function mostrar(){var d=ler(),empresas=['DIVINDADE','HO Energia','HO Consultoria'],html='',tot={contactos:0,propostas:0,vendas:0,receita:0};
+ empresas.forEach(function(e){var v=d[e]||{contactos:0,propostas:0,vendas:0,receita:0};
+  Object.keys(tot).forEach(function(k){tot[k]+=Number(v[k]||0)});
+  var conv=v.contactos?Math.round(100*v.vendas/v.contactos)+'%':'—';
+  html+='<div class="card"><p class="eyebrow">'+e+'</p><p>Contactos: <strong>'+v.contactos+'</strong><br>Propostas: <strong>'+v.propostas+'</strong><br>Vendas/clientes: <strong>'+v.vendas+'</strong><br>Receita: <strong>'+Number(v.receita).toFixed(2).replace('.',',')+' €</strong><br>Conversão contacto→venda: <strong>'+conv+'</strong></p></div>';});
+ html+='<div class="card"><p class="eyebrow">Total do grupo</p><p>Contactos: <strong>'+tot.contactos+'</strong><br>Propostas: <strong>'+tot.propostas+'</strong><br>Vendas/clientes: <strong>'+tot.vendas+'</strong><br>Receita: <strong>'+tot.receita.toFixed(2).replace('.',',')+' €</strong></p></div>';
+ document.getElementById('cartoes').innerHTML=html;}
+document.getElementById('registo').addEventListener('submit',function(e){e.preventDefault();var d=ler();
+ d[document.getElementById('empresa').value]={contactos:+document.getElementById('contactos').value,propostas:+document.getElementById('propostas').value,vendas:+document.getElementById('vendas').value,receita:+document.getElementById('receita').value};
+ localStorage.setItem(CHAVE,JSON.stringify(d));mostrar();});
+document.getElementById('exportar').addEventListener('click',function(){var d=ler(),linhas=['empresa,contactos,propostas,vendas,receita_eur'];
+ Object.keys(d).forEach(function(e){var v=d[e];linhas.push([e,v.contactos,v.propostas,v.vendas,v.receita].join(','))});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([linhas.join('\n')],{type:'text/csv'}));a.download='dashboard-ho.csv';a.click();});
+mostrar();
+</script><footer>© Grupo HO Corporation · <a href="../contactos/">Contactos</a> · WhatsApp +351 911 168 607 · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de venda</a></footer><script defer src="../assets/analytics.js"></script></body></html>

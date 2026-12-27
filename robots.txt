@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /Sites-HO_corporation_Muse/gestao/
 Sitemap: https://ho1986-collab.github.io/Sites-HO_corporation_Muse/sitemap.xml
