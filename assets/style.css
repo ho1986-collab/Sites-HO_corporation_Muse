@@ -746,3 +746,14 @@ body.consultoria.premium .artigo-intro{font-size:1.15rem}
 body.consultoria.premium .artigo-fecho{border-left:4px solid var(--prem-ouro);padding-left:1rem;font-weight:600}
 body.consultoria.premium .artigo-cta{margin-top:2.4rem;text-align:left}
 body.consultoria.premium .insights-grelha .btn{margin-top:.6rem}
+
+/* Menu principal — 6 áreas HO */
+.menu-principal{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;max-width:var(--largura,1100px);margin:0 auto 1.4rem}
+.menu-principal a{display:inline-flex;align-items:center;gap:.45rem;min-height:48px;padding:.55rem .9rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-weight:750;background:rgba(255,255,255,.08)}
+.menu-principal a span{font-size:.72rem;letter-spacing:.08em;opacity:.85}
+.menu-principal a:hover,.menu-principal a:focus-visible{background:rgba(255,255,255,.2)}
+.menu-principal a[aria-current="page"]{background:#fff;color:#0d3478}
+.menu-principal-links a span{font-size:.68rem;margin-right:.35rem;opacity:.8}
+.areas-grelha{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card.area .numero{font-weight:900;letter-spacing:.08em;opacity:.65}
+@media(max-width:640px){.menu-principal{justify-content:flex-start}.menu-principal a{flex:1 1 42%;justify-content:center}}
