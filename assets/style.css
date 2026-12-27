@@ -284,3 +284,12 @@ body.consultoria .card{border-color:#e0e0da;border-radius:18px}
   button,.filtros{display:none}
   .card{box-shadow:none;break-inside:avoid}
 }
+
+/* DIVINDADE imagens originais maiores (2026-12-27) */
+body.divindade header img{max-height:240px;max-width:min(86vw,420px);padding:.8rem}
+body.divindade .capa{max-width:340px;max-height:470px}
+body.divindade .capa-pack{max-width:380px}
+body.divindade .imagem-grande{width:100%;max-width:760px;height:auto;display:block;margin:0 auto 1rem;border-radius:24px;box-shadow:0 16px 40px rgba(110,31,6,.22)}
+body.divindade .galeria-imagens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+body.divindade .galeria-imagens img{width:100%;height:auto;border-radius:20px;display:block}
+@media(max-width:640px){body.divindade header img{max-height:190px}body.divindade .capa{max-width:min(88vw,340px)}}
