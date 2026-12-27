@@ -704,10 +704,6 @@ body.consultoria.premium .fundador{background:linear-gradient(120deg,#fff,#fdfaf
 body.consultoria.premium .fundador .eyebrow{color:var(--prem-ouro-texto)}
 body.consultoria.premium .grupo-link a{color:var(--prem-ouro-texto)}
 body.consultoria.premium .testemunhos-vazio{text-align:left}
-body.consultoria.premium .em-preparacao{
-  display:inline-block;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--prem-ouro-texto);border:1px solid #e8d9b5;border-radius:999px;padding:.25rem .8rem;background:#fdfaf2;
-}
 body.consultoria.premium details.card p{color:var(--prem-suave)}
 body.consultoria.premium .contacto{background:#fff}
 body.consultoria.premium .contacto-texto p{color:var(--prem-suave)}
@@ -741,3 +737,12 @@ body.consultoria.premium .reveal.visivel{opacity:1;transform:none}
   body.consultoria.premium .card,body.consultoria.premium .btn{transition:none}
   body.consultoria.premium .card:hover,body.consultoria.premium .btn:hover{transform:none}
 }
+
+/* HO Consultoria — artigos Insights (2026-12-27) */
+body.consultoria.premium .artigo{max-width:760px;margin-left:auto;margin-right:auto}
+body.consultoria.premium .artigo p{color:var(--prem-suave);line-height:1.75;font-size:1.05rem}
+body.consultoria.premium .artigo h2{color:var(--prem-navy);font-size:clamp(1.35rem,3vw,1.7rem);margin:2rem 0 .6rem}
+body.consultoria.premium .artigo-intro{font-size:1.15rem}
+body.consultoria.premium .artigo-fecho{border-left:4px solid var(--prem-ouro);padding-left:1rem;font-weight:600}
+body.consultoria.premium .artigo-cta{margin-top:2.4rem;text-align:left}
+body.consultoria.premium .insights-grelha .btn{margin-top:.6rem}
