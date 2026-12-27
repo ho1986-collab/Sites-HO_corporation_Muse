@@ -596,3 +596,11 @@ body.consultoria .processo,body.consultoria .passos li{border-radius:4px}
   body.consultoria header{border-radius:0}
   body.consultoria .contacto-botoes .btn{flex:1 1 100%}
 }
+
+/* DIVINDADE: separador Autores na navegação */
+body.divindade .topo{margin:0 auto 1.6rem;display:flex;justify-content:center}
+body.divindade .topo-links{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+body.divindade .topo-links a{color:#fff;text-decoration:none;padding:.55rem .9rem;border-radius:999px;font-weight:700;background:rgba(0,0,0,.22)}
+body.divindade .topo-links a:hover{background:rgba(0,0,0,.38)}
+body.divindade .topo-links a[aria-current="page"]{background:#fff;color:#7a2e00}
+body.divindade .topo-links a:focus-visible{outline:3px solid #fff;outline-offset:2px}
