@@ -544,3 +544,55 @@ body.energia-refinada .faq summary{font-weight:800;cursor:pointer;min-height:48p
  body.energia-refinada .passos{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){body.corporation-refinada .btn,body.energia-refinada .btn{transition:none}body.corporation-refinada .btn:hover,body.energia-refinada .btn:hover{transform:none}}
+
+/* HO Consultoria — alinhamento Canva original (2026-12-27)
+   Fonte: design Canva "HO Consultoria – Site" partilhado por Hugo.
+   Preto/branco/laranja, títulos condensados em maiúsculas, cantos retos,
+   cartões Estratégia preto / Transformação laranja / Operações branco.
+   Logótipo original intacto; só body.consultoria. */
+body.consultoria{background:#fff}
+body.consultoria header{
+  border-radius:0;border-bottom:0;
+  background:linear-gradient(100deg,#050505 0%,#0d0d0d 62%,#2a1503 100%);
+}
+body.consultoria h1,body.consultoria .seccao>h2,body.consultoria .servicos h3,
+body.consultoria .faixa-laranja h2{
+  font-family:"Arial Narrow","Helvetica Neue Condensed",Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:.005em;font-weight:850;
+}
+body.consultoria h1{font-size:clamp(2.7rem,6.8vw,4.6rem);line-height:.98}
+body.consultoria .seccao>h2{font-size:clamp(2rem,4.6vw,3rem);line-height:1.02}
+body.consultoria .btn,body.consultoria .topo-links a,body.consultoria .hero-areas li{border-radius:4px}
+body.consultoria .btn-primario{background:#f26522;color:#111;box-shadow:none}
+body.consultoria .btn-primario:hover{background:#ff7a33;color:#111}
+body.consultoria .topo-links a.topo-cta{background:#f26522;color:#111}
+body.consultoria .hero-logo{border-radius:4px;border-top:0;box-shadow:none}
+body.consultoria .card{border-radius:4px;box-shadow:none}
+body.consultoria .servicos{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+body.consultoria .servicos .card::before{display:none}
+body.consultoria .card.estrategia{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
+body.consultoria .card.estrategia h3{color:#fff}
+body.consultoria .card.estrategia p{color:#f0f0f0}
+body.consultoria .card.transformacao{background:#f26522;color:#111;border-color:#f26522}
+body.consultoria .card.transformacao h3{color:#111}
+body.consultoria .card.transformacao p{color:#1c1005}
+body.consultoria .card.transformacao li::before{color:#111}
+body.consultoria .servicos .card:nth-child(3){background:#fff;color:#111;border:2px solid #111}
+body.consultoria .servicos h3{font-size:1.55rem;margin-top:.2rem}
+body.consultoria .energia-complementar{margin-top:1rem;background:#fff8f2;border:1px solid #f0d9c2}
+body.consultoria .energia-complementar .eyebrow{color:var(--cons-laranja-escuro);margin:0}
+body.consultoria .sobre-texto{max-width:72ch}
+body.consultoria .grupo-link{font-weight:800;margin:1.2rem 0}
+body.consultoria .grupo-link a{color:var(--cons-laranja-escuro)}
+body.consultoria .contacto-botoes{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+body.consultoria .btn-escuro{background:#111;color:#fff}
+body.consultoria .btn-escuro:hover{background:#2a2a2a;color:#fff}
+body.consultoria .btn-claro{background:#fff;color:#111;border:2px solid #111}
+body.consultoria .faixa-laranja{background:#f26522;color:#111;border-radius:4px;box-shadow:none;text-align:left}
+body.consultoria .faixa-laranja h2{color:#111}
+body.consultoria .faixa-laranja a{color:#111;font-weight:800}
+body.consultoria .processo,body.consultoria .passos li{border-radius:4px}
+@media (max-width:640px){
+  body.consultoria header{border-radius:0}
+  body.consultoria .contacto-botoes .btn{flex:1 1 100%}
+}
