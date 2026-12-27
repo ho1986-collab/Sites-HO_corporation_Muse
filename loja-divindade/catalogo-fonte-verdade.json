@@ -1,0 +1,400 @@
+{
+  "fonte": "DIVINDADE — fonte verdade 34 variantes (versao publica segura)",
+  "gerado": "2026-12-27",
+  "moeda": "EUR",
+  "total_variantes": 34,
+  "nota": "Sem caminhos nem links Dropbox e sem segredos. ficheiro_entrega e apenas o nome do ficheiro. Preco = total pago no checkout PayPal.",
+  "variantes": [
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-1-PT",
+      "produto": "Histórias de Jubatus — 1ª",
+      "tipo": "História infantil",
+      "lingua": "PT",
+      "preco_total_eur": 4.49,
+      "paypal": "https://www.paypal.com/ncp/payment/W3DZG6QLR2MJG",
+      "ficheiro_entrega": "1ª História de Jubatus PT.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-1-DE",
+      "produto": "Histórias de Jubatus — 1ª",
+      "tipo": "História infantil",
+      "lingua": "DE",
+      "preco_total_eur": 4.49,
+      "paypal": "https://www.paypal.com/ncp/payment/S36CNZWPQTHNU",
+      "ficheiro_entrega": "1ª História do Jubatus GER.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-2-PT",
+      "produto": "Histórias de Jubatus — 2ª",
+      "tipo": "História infantil",
+      "lingua": "PT",
+      "preco_total_eur": 4.49,
+      "paypal": "https://www.paypal.com/ncp/payment/YXQX8AFBM6EEJ",
+      "ficheiro_entrega": "2ª  História de Jubatus e Chita Branca.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-3-PT",
+      "produto": "Histórias de Jubatus — 3ª",
+      "tipo": "História infantil",
+      "lingua": "PT",
+      "preco_total_eur": 4.49,
+      "paypal": "https://www.paypal.com/ncp/payment/7ZDWANGJCMM2Y",
+      "ficheiro_entrega": "Terceira História de Jubatus.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-4-PT",
+      "produto": "Histórias de Jubatus — 4ª",
+      "tipo": "História infantil",
+      "lingua": "PT",
+      "preco_total_eur": 10.6,
+      "paypal": "https://www.paypal.com/ncp/payment/VLRQ4DLRL7CB8",
+      "ficheiro_entrega": "4ª História de Jubatus.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-PT",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/DTC57RHY3VELC",
+      "ficheiro_entrega": "Animais Selvagens PT.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-DE",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "DE",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/6TYPLK3K6VSAN",
+      "ficheiro_entrega": "Animais selvagens GER.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-ES",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "ES",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/QMZWPHXVGGXTA",
+      "ficheiro_entrega": "Animais Selvagens ES.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-FR",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "FR",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/MDKZ387BDC4VW",
+      "ficheiro_entrega": "Animais selvagens FR.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-IT",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "IT",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/S6BSKQNF6QRE2",
+      "ficheiro_entrega": "Animais selvagens IT.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-EN",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "EN",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/8XLBHZN7C24UC",
+      "ficheiro_entrega": "Animais selvagens ENG.pdf.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-AQUATICOS-1-EDICAO-PT",
+      "produto": "Animais Aquáticos — 1ª edição",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/T6Y3GCD4DC9HW",
+      "ficheiro_entrega": "1ª Edição Animais Aquáticos PT .pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-AQUATICOS-1-EDICAO-EN",
+      "produto": "Animais Aquáticos — 1ª edição",
+      "tipo": "Livro de colorir",
+      "lingua": "EN",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/NJBTN9C3W2MTS",
+      "ficheiro_entrega": "1ª Edição Animais Aquáticos ENG .pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "ANIMAIS-AQUATICOS-2-EDICAO-PT",
+      "produto": "Animais Aquáticos — 2ª edição",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/JXFYU3YVUGZAE",
+      "ficheiro_entrega": "2ª Edição Animais Aquáticos PT.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "A-MINHA-QUINTA-PT",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/5Z2B4NHM78ELG",
+      "ficheiro_entrega": "Livro Quinta PT.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "A-MINHA-QUINTA-DE",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "DE",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/DL9HYSJR2SBR8",
+      "ficheiro_entrega": "Livro Quinta GER.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "A-MINHA-QUINTA-ES",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "ES",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/ADKVK7TU4MBSL",
+      "ficheiro_entrega": "Livro Quinta ES.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "A-MINHA-QUINTA-FR",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "FR",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/7PJ4Q7B8DG4ES",
+      "ficheiro_entrega": "Livro Quinta FR.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "A-MINHA-QUINTA-IT",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "IT",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/5RRFALBEHMX6W",
+      "ficheiro_entrega": "Livro Quinta IT.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "A-MINHA-QUINTA-EN",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "EN",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/DCF4AZP5CYMK4",
+      "ficheiro_entrega": "Livro Quinta ENG.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HALLOWEEN-PT",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/X2AP6QE4L6TYG",
+      "ficheiro_entrega": "Livro halloween PT.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HALLOWEEN-DE",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "DE",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/U3FH6D8KN2Z7U",
+      "ficheiro_entrega": "Livro halloween GER.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HALLOWEEN-ES",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "ES",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/AMUPJPPZL9JFS",
+      "ficheiro_entrega": "Livro halloween ES.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HALLOWEEN-FR",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "FR",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/BTHA6YPUF7842",
+      "ficheiro_entrega": "Livro halloween FR.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HALLOWEEN-IT",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "IT",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/HEX9P2NUY38SG",
+      "ficheiro_entrega": "Livro halloween IT.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "HALLOWEEN-EN",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "EN",
+      "preco_total_eur": 6.35,
+      "paypal": "https://www.paypal.com/ncp/payment/7XVX68JN927VN",
+      "ficheiro_entrega": "Livro halloween ENG.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "OS-MEUS-CARROS-PT",
+      "produto": "Os Meus Carros",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 10.0,
+      "paypal": "https://www.paypal.com/ncp/payment/VY7WYM3SWSQSA",
+      "ficheiro_entrega": "A5 Livro colorir carro - Final.pdf",
+      "ficheiros_conteudo": []
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-PORTUGUES-PT",
+      "produto": "Pack Livros de Colorir — Português",
+      "tipo": "Pack digital",
+      "lingua": "PT",
+      "preco_total_eur": 31.75,
+      "preco_base_eur": 29.95,
+      "nota_preco": "29,95€ + imposto no checkout PayPal = 31,75€ total",
+      "paypal": "https://www.paypal.com/ncp/payment/4J4C34TC4ZYDG",
+      "ficheiro_entrega": "Pack - Livros de Colorir PT.zip",
+      "ficheiros_conteudo": [
+        "Livro Quinta PT.pdf",
+        "Animais Selvagens PT.pdf",
+        "Livro halloween PT.pdf",
+        "1ª Edição Animais Aquáticos PT .pdf",
+        "2ª Edição Animais Aquáticos PT.pdf"
+      ]
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-ALEMAO-DE",
+      "produto": "Pack Livros de Colorir — Alemão",
+      "tipo": "Pack digital",
+      "lingua": "DE",
+      "preco_total_eur": 19.05,
+      "paypal": "https://www.paypal.com/ncp/payment/SC69KKELZ64JE",
+      "ficheiro_entrega": "Pack - Livros de Colorir GER.zip",
+      "ficheiros_conteudo": [
+        "Livro Quinta GER.pdf",
+        "Animais selvagens GER.pdf",
+        "Livro halloween GER.pdf"
+      ]
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-ESPANHOL-ES",
+      "produto": "Pack Livros de Colorir — Espanhol",
+      "tipo": "Pack digital",
+      "lingua": "ES",
+      "preco_total_eur": 19.05,
+      "paypal": "https://www.paypal.com/ncp/payment/XSJ7DTG3PU938",
+      "ficheiro_entrega": "Pack - Livros de Colorir ES.zip",
+      "ficheiros_conteudo": [
+        "Livro Quinta ES.pdf",
+        "Animais Selvagens ES.pdf",
+        "Livro halloween ES.pdf"
+      ]
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-FRANCES-FR",
+      "produto": "Pack Livros de Colorir — Francês",
+      "tipo": "Pack digital",
+      "lingua": "FR",
+      "preco_total_eur": 19.05,
+      "paypal": "https://www.paypal.com/ncp/payment/FHJYTBTWPZXZ8",
+      "ficheiro_entrega": "Pack - Livros de Colorir FR.zip",
+      "ficheiros_conteudo": [
+        "Livro Quinta FR.pdf",
+        "Animais selvagens FR.pdf",
+        "Livro halloween FR.pdf"
+      ]
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-ITALIANO-IT",
+      "produto": "Pack Livros de Colorir — Italiano",
+      "tipo": "Pack digital",
+      "lingua": "IT",
+      "preco_total_eur": 19.05,
+      "paypal": "https://www.paypal.com/ncp/payment/EV9PXXDJKMT3L",
+      "ficheiro_entrega": "Pack - Livros de Colorir IT.zip",
+      "ficheiros_conteudo": [
+        "Livro Quinta IT.pdf",
+        "Animais selvagens IT.pdf",
+        "Livro halloween IT.pdf"
+      ]
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-INGLES-EN",
+      "produto": "Pack Livros de Colorir — Inglês",
+      "tipo": "Pack digital",
+      "lingua": "EN",
+      "preco_total_eur": 25.4,
+      "paypal": "https://www.paypal.com/ncp/payment/HEMKWEDKUXLPY",
+      "ficheiro_entrega": "Pack - Livros de Colorir ENG.zip",
+      "ficheiros_conteudo": [
+        "Livro Quinta ENG.pdf",
+        "Animais selvagens ENG.pdf.pdf",
+        "Livro halloween ENG.pdf",
+        "1ª Edição Animais Aquáticos ENG .pdf"
+      ]
+    },
+    {
+      "sku": "PACK-TODOS-OS-LIVROS-DE-COLORIR-TODAS-AS-LINGUAS-COLECAO-2025-TODAS",
+      "produto": "Pack Todos os Livros de Colorir (todas as línguas) — Coleção 2025",
+      "tipo": "Pack digital",
+      "lingua": "TODAS",
+      "preco_total_eur": 133.34,
+      "paypal": "https://www.paypal.com/ncp/payment/BQJSFH5BTX79Q",
+      "ficheiro_entrega": "Pack - Todos os Livros de Colorir.zip",
+      "ficheiros_conteudo": [
+        "Livro Quinta PT.pdf",
+        "Animais Selvagens PT.pdf",
+        "Livro halloween PT.pdf",
+        "Livro Quinta GER.pdf",
+        "Animais selvagens GER.pdf",
+        "Livro halloween GER.pdf",
+        "Livro Quinta ES.pdf",
+        "Animais Selvagens ES.pdf",
+        "Livro halloween ES.pdf",
+        "Livro Quinta FR.pdf",
+        "Animais selvagens FR.pdf",
+        "Livro halloween FR.pdf",
+        "Livro Quinta IT.pdf",
+        "Animais selvagens IT.pdf",
+        "Livro halloween IT.pdf",
+        "Livro Quinta ENG.pdf",
+        "Animais selvagens ENG.pdf.pdf",
+        "Livro halloween ENG.pdf",
+        "1ª Edição Animais Aquáticos PT .pdf",
+        "1ª Edição Animais Aquáticos ENG .pdf",
+        "2ª Edição Animais Aquáticos PT.pdf"
+      ]
+    }
+  ]
+}
