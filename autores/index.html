@@ -1,14 +1,98 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autores | DIVINDADE</title><meta name="description" content="Manifeste interesse em publicar com a DIVINDADE: livros infantis de colorir e histórias."><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head>
-<body class="divindade"><header><nav class="topo" aria-label="Navegação DIVINDADE"><div class="topo-links"><a href="../sites/divindade/">Início</a><a href="../loja-divindade/">Loja</a><a href="../loja-divindade/gratis/">Páginas grátis</a><a href="../blog-jubatus/">Blog</a><a href="./" aria-current="page">Autores</a></div></nav><p class="eyebrow">DIVINDADE</p><h1>Quer publicar connosco?</h1><p>Estamos a recolher interesse de autores de livros infantis. Nesta fase não há carregamento automático de ficheiros nem promessa de publicação: cada proposta é avaliada manualmente.</p></header><main>
-<section class="card"><h2>Como funciona</h2><ol><li>Manifeste interesse no formulário.</li><li>Conversamos sobre a obra, direitos e formato.</li><li>Se houver acordo escrito, definimos produção, preço, comissões e entrega.</li></ol><p>Não envie o livro completo nesta fase. Nunca ceda direitos sem contrato escrito.</p></section>
-<section class="card"><form data-pedido="autores">
-<label>Nome *<input name="Nome" required autocomplete="name"></label>
-<label>Email ou telefone *<input name="Contacto" required></label>
-<label>Tipo de obra *<select name="Obra" required><option value="">Escolha…</option><option>Livro de colorir</option><option>História infantil</option><option>Ilustração</option><option>Outro</option></select></label>
-<label>Título / ideia<textarea name="Ideia" rows="4" placeholder="Título, idade-alvo, línguas e estado da obra (ideia, rascunho ou concluída)."></textarea></label>
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autores | DIVINDADE</title>
+<meta name="description" content="Registe-se como autor DIVINDADE: livros infantis de colorir e histórias. Candidatura avaliada manualmente.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="divindade">
+<header>
+<nav class="topo" aria-label="Navegação DIVINDADE"><div class="topo-links"><a href="../sites/divindade/">Início</a><a href="../loja-divindade/">Loja</a><a href="../loja-divindade/gratis/">Páginas grátis</a><a href="../blog-jubatus/">Blog</a><a href="./" aria-current="page">Autores</a></div></nav>
+<p class="eyebrow">DIVINDADE</p>
+<h1>Quer publicar connosco?</h1>
+<p>Registe a sua candidatura de autor. Cada proposta é avaliada manualmente: o registo não é publicação automática nem cede direitos. Se for aprovado, conversamos sobre a obra, o contrato e a ligação aos ficheiros.</p>
+</header>
+<main>
+<section class="card">
+<h2>Como funciona</h2>
+<ol>
+<li>Envie o registo abaixo (nome, email e obra).</li>
+<li>Avaliamos manualmente e respondemos por email.</li>
+<li>Se houver acordo escrito, definimos produção, preço, comissões (80% autor / 20% DIVINDADE sobre o preço sem IVA) e entrega.</li>
+</ol>
+<p>Não envie o livro completo nesta fase. Nunca ceda direitos sem contrato escrito.</p>
+</section>
+<section class="card">
+<h2>Registo de autor</h2>
+<form id="registo-autor" novalidate>
+<label>Nome completo *<input name="nome" required maxlength="120" autocomplete="name"></label>
+<label>Email *<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label>País<input name="pais" maxlength="80" autocomplete="country-name"></label>
+<label>Título da obra *<input name="titulo_obra" required maxlength="200"></label>
+<label>Tipo de obra<select name="tipo"><option value="">Escolha…</option><option>Livro de colorir</option><option>História infantil</option><option>Ilustração</option><option>Outro</option></select></label>
+<label>Língua da obra<input name="lingua" maxlength="40" placeholder="Ex.: Português"></label>
+<label>Sinopse / ideia<textarea name="sinopse" rows="4" maxlength="2000" placeholder="Idade-alvo, línguas e estado da obra (ideia, rascunho ou concluída)."></textarea></label>
+<label>Sobre si (opcional)<textarea name="bio" rows="3" maxlength="1000"></textarea></label>
+<p hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
 <label><input type="checkbox" name="consentimento" required> Aceito ser contactado sobre esta candidatura e li a <a href="../privacidade/">política de privacidade</a>. *</label>
-<p><button type="submit">Manifestar interesse pelo WhatsApp</button></p>
-<p data-confirmacao hidden tabindex="-1"><strong>Interesse preparado.</strong> Confirme o envio no WhatsApp. Avaliamos manualmente e respondemos pelo mesmo canal.</p>
-</form></section>
+<p><button type="submit" id="enviar">Enviar registo</button></p>
+<p id="estado" role="status" aria-live="polite" tabindex="-1"></p>
+<p>Se o registo falhar, fale connosco no <a href="https://wa.me/351911168607?text=Ol%C3%A1%2C%20quero%20registar-me%20como%20autor%20DIVINDADE.">WhatsApp +351 911 168 607</a>.</p>
+</form>
+</section>
 <p><a href="../loja-divindade/">Ver a loja DIVINDADE</a> · <a href="../">← Início</a></p>
-</main><footer>© Grupo HO Corporation · <a href="../contactos/">Contactos</a> · WhatsApp +351 911 168 607 · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de venda</a></footer><script defer src="../assets/analytics.js"></script><script defer src="../assets/leads.js"></script></body></html>
+</main>
+<footer>© Grupo HO Corporation · <a href="../contactos/">Contactos</a> · WhatsApp +351 911 168 607 · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de venda</a></footer>
+<script defer src="../assets/analytics.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('registo-autor');
+  var estado = document.getElementById('estado');
+  var botao = document.getElementById('enviar');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var dados = new FormData(form);
+    var corpo = {
+      nome: String(dados.get('nome') || '').trim(),
+      email: String(dados.get('email') || '').trim(),
+      pais: String(dados.get('pais') || '').trim() || null,
+      titulo_obra: String(dados.get('titulo_obra') || '').trim(),
+      tipo: String(dados.get('tipo') || '').trim() || null,
+      lingua: String(dados.get('lingua') || '').trim() || null,
+      sinopse: String(dados.get('sinopse') || '').trim() || null,
+      bio: String(dados.get('bio') || '').trim() || null,
+      website: String(dados.get('website') || ''),
+      consentimento: dados.get('consentimento') === 'on'
+    };
+    botao.disabled = true;
+    estado.textContent = 'A enviar…';
+    fetch('https://divindade-vendas.hocorporation.workers.dev/autores/candidatura', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(corpo)
+    }).then(function (r) {
+      if (r.status === 202) {
+        form.reset();
+        estado.textContent = 'Registo recebido. Avaliamos manualmente e respondemos por email.';
+      } else if (r.status === 429) {
+        estado.textContent = 'Demasiadas tentativas. Aguarde um pouco e tente outra vez, ou fale no WhatsApp.';
+      } else if (r.status === 503) {
+        estado.textContent = 'Registo temporariamente fechado. Fale connosco no WhatsApp.';
+      } else {
+        estado.textContent = 'Verifique nome, email, título e consentimento e tente outra vez.';
+      }
+    }).catch(function () {
+      estado.textContent = 'Sem ligação ao registo. Fale connosco no WhatsApp.';
+    }).finally(function () {
+      botao.disabled = false;
+      estado.focus();
+    });
+  });
+})();
+</script>
+</body>
+</html>
