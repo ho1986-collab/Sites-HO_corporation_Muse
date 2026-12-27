@@ -2,43 +2,58 @@
    degradê azul-marinho → azul vivo, laranja de ação, cartões arredondados,
    etiquetas em maiúsculas e botões em pílula. HO: escuro cósmico.
    DIVINDADE: quente e infantil. Sem tema natalino permanente.
-   Logótipos originais intactos; este ficheiro só trata de apresentação. */
+   Logótipos originais intactos; este ficheiro só trata de apresentação.
+   Refinamento visual 2026-12-27: hierarquia, espaçamento, contraste
+   (WCAG AA no texto), foco visível, alvos de toque ≥48px, grelha da loja
+   e comportamento mobile-first. Textos, preços e links inalterados. */
 :root{
   --azul-marinho:#0a1e4a;
   --azul-vivo:#1463e6;
   --azul-claro:#4da3ff;
   --laranja:#f26522;
-  --laranja-escuro:#c94a0e;
+  --laranja-escuro:#b23c0a;
+  --laranja-botao:#c2410c;
   --tinta:#12233f;
-  --cinzento:#51627c;
+  --cinzento:#45597a;
   --fundo:#eef4fd;
   --cartao:#ffffff;
-  --borda:#d7e5f7;
+  --borda:#cfdef3;
   --raio:24px;
-  --sombra:0 4px 14px rgba(10,30,74,.08),0 16px 40px rgba(20,99,230,.10);
+  --sombra:0 2px 6px rgba(10,30,74,.06),0 14px 36px rgba(20,99,230,.10);
+  --sombra-hover:0 6px 14px rgba(10,30,74,.10),0 22px 48px rgba(20,99,230,.16);
+  --largura:1060px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   margin:0;color:var(--tinta);line-height:1.65;font-size:17px;
+  overflow-wrap:break-word;
   background:
     radial-gradient(900px 480px at 85% -120px,rgba(77,163,255,.20),transparent 60%),
     radial-gradient(700px 420px at -10% 30%,rgba(242,101,34,.07),transparent 60%),
     var(--fundo);
   -webkit-font-smoothing:antialiased;
 }
-/* Etiquetas em maiúsculas (estilo Canva) */
+::selection{background:#ffd9c2;color:var(--azul-marinho)}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--azul-vivo);outline-offset:3px;border-radius:6px}
+header :focus-visible,footer :focus-visible{outline-color:#ffd166}
 .eyebrow{
-  text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;font-weight:800;
-  margin:0 0 .4rem;
+  text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;font-weight:800;
+  margin:0 0 .45rem;line-height:1.4;
 }
-header .eyebrow{color:#ffb287}
+header .eyebrow{
+  display:inline-block;color:#ffd9c2;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:.32rem .85rem;margin:.9rem 0 .2rem;
+}
 .card .eyebrow,main .eyebrow{color:var(--laranja-escuro)}
-/* Cabeçalho HO — escuro cósmico, degradê azul-marinho → azul vivo */
+.card.preto .eyebrow,.card.estrategia .eyebrow{color:#ffb287}
+.card.transformacao .eyebrow{color:#fff}
 header{
   position:relative;overflow:hidden;text-align:center;color:#fff;
-  padding:3.2rem 1.25rem 2.8rem;
+  padding:clamp(2.4rem,6vw,3.6rem) 1.25rem clamp(2.2rem,5vw,3.1rem);
   background:
     radial-gradient(2px 2px at 12% 28%,rgba(255,255,255,.9),transparent 60%),
     radial-gradient(1.5px 1.5px at 28% 68%,rgba(255,255,255,.7),transparent 60%),
@@ -50,15 +65,17 @@ header{
     linear-gradient(140deg,var(--azul-marinho) 0%,#0d3478 48%,var(--azul-vivo) 115%);
   border-bottom:5px solid var(--laranja);
   border-radius:0 0 36px 36px;
+  box-shadow:0 18px 44px rgba(10,30,74,.22);
 }
 header img{
-  max-height:150px;max-width:min(70vw,320px);width:auto;height:auto;
+  max-height:150px;max-width:min(72vw,320px);width:auto;height:auto;object-fit:contain;
   background:#fff;border-radius:26px;padding:.65rem;
-  box-shadow:0 14px 36px rgba(4,16,44,.45);
+  box-shadow:0 14px 36px rgba(4,16,44,.45),inset 0 0 0 1px rgba(10,30,74,.08);
 }
-header h1{color:#fff;margin:.7rem 0 .35rem}
-header p{color:#dbe9ff;max-width:660px;margin:.3rem auto 0;font-size:1.06rem}
-/* DIVINDADE — quente e infantil */
+header h1{color:#fff;margin:.65rem auto .35rem;max-width:22ch}
+header p{color:#e3eeff;max-width:660px;margin:.35rem auto 0;font-size:1.06rem}
+header a{color:#fff}
+header a:not(:has(>button)){text-decoration:underline;text-underline-offset:3px}
 body.divindade{
   background:
     radial-gradient(900px 480px at 85% -120px,rgba(255,183,71,.35),transparent 60%),
@@ -67,130 +84,203 @@ body.divindade{
 }
 body.divindade header{
   background:
-    radial-gradient(10px 10px at 10% 24%,rgba(255,255,255,.28),transparent 65%),
-    radial-gradient(7px 7px at 88% 30%,rgba(255,255,255,.24),transparent 65%),
-    radial-gradient(8px 8px at 76% 78%,rgba(255,255,255,.20),transparent 65%),
-    radial-gradient(620px 340px at 82% -60px,rgba(255,214,120,.65),transparent 65%),
-    linear-gradient(140deg,#8a2b0e 0%,#d94f10 52%,#f59e0b 120%);
-  border-bottom-color:#8a2b0e;
+    radial-gradient(10px 10px at 10% 24%,rgba(255,255,255,.22),transparent 65%),
+    radial-gradient(7px 7px at 88% 30%,rgba(255,255,255,.18),transparent 65%),
+    radial-gradient(8px 8px at 76% 78%,rgba(255,255,255,.15),transparent 65%),
+    radial-gradient(620px 340px at 82% -60px,rgba(255,183,71,.35),transparent 65%),
+    linear-gradient(140deg,#6e1f06 0%,#a83d08 52%,#c2410c 120%);
+  border-bottom-color:#6e1f06;
+  box-shadow:0 18px 44px rgba(110,31,6,.25);
 }
-body.divindade header p{color:#fff1de}
-body.divindade header .eyebrow{color:#ffe3b3}
-body.divindade .card{border-color:#f3ddba}
-body.divindade h1{color:#b23c0a}
-/* Conteúdo */
-main{max-width:980px;margin:0 auto;padding:2.2rem 1.25rem 3.2rem}
-h1{color:var(--azul-marinho);font-size:clamp(2rem,5.2vw,2.9rem);line-height:1.12;letter-spacing:-.02em;font-weight:850}
-h2{font-size:clamp(1.35rem,3.6vw,1.75rem);line-height:1.25;margin:.2rem 0 .6rem;letter-spacing:-.01em;color:var(--azul-marinho)}
+body.divindade header h1{color:#fff}
+body.divindade header p{color:#fff3e2}
+body.divindade header .eyebrow{color:#ffe9c9}
+body.divindade .card{border-color:#f0d9b5}
+body.divindade main h1{color:#8a2b0e}
 body.divindade h2{color:#8a2b0e}
-h3{font-size:1.16rem;line-height:1.3;margin:.2rem 0 .5rem}
+main{max-width:var(--largura);margin:0 auto;padding:clamp(1.6rem,4vw,2.6rem) 1.25rem clamp(2.6rem,6vw,3.6rem)}
+main>h1{margin-top:.4rem}
+h1,h2,h3{text-wrap:balance}
+h1{color:var(--azul-marinho);font-size:clamp(2.05rem,5.4vw,3rem);line-height:1.1;letter-spacing:-.02em;font-weight:850;margin:.4rem 0 .6rem}
+h2{font-size:clamp(1.4rem,3.6vw,1.8rem);line-height:1.22;margin:.2rem 0 .65rem;letter-spacing:-.01em;color:var(--azul-marinho)}
+h3{font-size:1.18rem;line-height:1.3;margin:.2rem 0 .5rem}
 p{margin:.55rem 0}
+.card p,.card li{max-width:72ch}
 small{color:var(--cinzento)}
-strong{color:var(--tinta)}
-/* Cartões arredondados */
+strong{color:inherit}
+ul,ol{margin:.6rem 0;padding-left:1.35rem}
+li{margin:.35rem 0}
+li::marker{color:var(--laranja-escuro);font-weight:800}
+hr{border:0;border-top:1.5px solid var(--borda);margin:1.6rem 0}
 .card{
   background:var(--cartao);border:1.5px solid var(--borda);
-  border-radius:var(--raio);padding:1.55rem 1.65rem;margin:1.2rem 0;
+  border-radius:var(--raio);padding:clamp(1.3rem,3.5vw,1.8rem);margin:1.25rem 0;
   box-shadow:var(--sombra);
 }
 .card img{max-width:100%;height:auto;border-radius:18px}
+@media (hover:hover){
+  .grelha .card,.produto{transition:transform .18s ease,box-shadow .18s ease}
+  .grelha .card:hover,.produto:hover{transform:translateY(-3px);box-shadow:var(--sombra-hover)}
+}
 #oferta-ancora{
   border:2.5px solid var(--laranja);
-  background:linear-gradient(180deg,#fff4ec,#ffffff 70%);
+  background:linear-gradient(180deg,#fff4ec,#ffffff 72%);
 }
 #campanha-fim-de-ano{border-left:8px solid var(--laranja)}
-.card>strong,.card p>strong{font-size:1.4rem;color:var(--laranja-escuro)}
-/* Ligações e botões em pílula */
-a{color:var(--azul-vivo);text-decoration:none;font-weight:650}
-a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
-button{
-  background:linear-gradient(180deg,#ff7d38,var(--laranja));
-  color:#fff;border:0;padding:.9rem 1.7rem;border-radius:999px;
-  font:inherit;font-weight:800;cursor:pointer;letter-spacing:.04em;
-  text-transform:uppercase;font-size:.92rem;
-  box-shadow:0 8px 22px rgba(242,101,34,.38);
+.card>strong,.card p>strong{font-size:1.45rem;color:var(--laranja-escuro);letter-spacing:-.01em}
+.card.preto>strong,.card.estrategia>strong{color:#ffb287}
+.card.transformacao>strong,.card.transformacao p>strong{color:#fff}
+main>section:not(.card):not(.grelha):not(:has(.grelha)){
+  background:var(--cartao);border:1.5px solid var(--borda);border-radius:var(--raio);
+  padding:clamp(1.3rem,3.5vw,1.8rem);margin:1.25rem 0;box-shadow:var(--sombra);
+}
+body.divindade main>section:not(.card):not(.grelha):not(:has(.grelha)){border-color:#f0d9b5}
+a{color:#0f55c4;text-decoration:none;font-weight:650}
+p a,li a,footer a,small a{
+  text-decoration:underline;text-decoration-thickness:1.5px;
+  text-underline-offset:3px;text-decoration-color:rgba(15,85,196,.45);
+}
+a:hover{color:var(--laranja-escuro);text-decoration-color:currentColor}
+a:has(>button){display:inline-block;text-decoration:none}
+h3 a{color:inherit;text-decoration:none}
+h3 a:hover{color:var(--laranja-escuro);text-decoration:underline;text-underline-offset:3px}
+button,.produto a[href*="paypal.com"],main a[href*="paypal.com"]:not(:has(>button)){
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  min-height:52px;max-width:100%;text-align:center;text-wrap:balance;
+  background:linear-gradient(180deg,var(--laranja-botao),#9c3807);
+  color:#fff;border:0;padding:.85rem 1.65rem;border-radius:999px;
+  font:inherit;font-weight:800;cursor:pointer;letter-spacing:.03em;
+  text-transform:uppercase;font-size:.94rem;line-height:1.25;text-decoration:none;
+  box-shadow:0 8px 22px rgba(156,56,7,.35);
   transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
 }
-button:hover{background:linear-gradient(180deg,var(--laranja),var(--laranja-escuro));transform:translateY(-2px);box-shadow:0 12px 28px rgba(242,101,34,.45)}
-button:active{transform:translateY(0)}
-a>button{margin:.35rem .45rem .35rem 0}
-/* Formulários (simulador HO Energia) */
-label{display:block;font-weight:650;margin:1rem 0 .35rem}
-input,select,textarea{
-  width:100%;max-width:480px;padding:.85rem 1.1rem;font:inherit;
-  border:1.5px solid var(--borda);border-radius:16px;background:#fff;color:var(--tinta);
+button:hover,main a[href*="paypal.com"]:not(:has(>button)):hover{
+  background:linear-gradient(180deg,#9c3807,#7c2d06);color:#fff;
+  transform:translateY(-2px);box-shadow:0 12px 28px rgba(156,56,7,.42);
 }
-input:focus,select:focus,textarea:focus{outline:3px solid rgba(20,99,230,.35);outline-offset:1px;border-color:var(--azul-vivo)}
-/* Rodapé */
+button:active,main a[href*="paypal.com"]:not(:has(>button)):active{transform:translateY(0)}
+a>button{margin:.35rem .45rem .35rem 0}
+.produto{text-align:center;display:flex;flex-direction:column}
+.produto h3{font-size:1.25rem}
+.produto>p{margin-left:auto;margin-right:auto}
+.produto>strong{display:block;margin:.35rem 0 .2rem}
+.produto p:has(>a[href*="paypal.com"]){
+  display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:auto;padding-top:.7rem;
+}
+.produto a[href*="paypal.com"]{flex:1 1 150px}
+@media (min-width:820px){
+  main:has(>.produto){display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:stretch}
+  main:has(>.produto)>:not(.produto){grid-column:1/-1}
+  main:has(>.produto)>.produto{margin:0}
+  main:has(>.produto)>.card:not(.produto){margin:0}
+}
+.filtros{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.1rem 0 .4rem}
+.filtros button{
+  background:#fff;color:var(--tinta);border:2px solid var(--borda);
+  box-shadow:none;min-height:48px;padding:.6rem 1.2rem;text-transform:none;letter-spacing:0;
+}
+.filtros button:hover{background:#fff4ec;color:var(--laranja-escuro);border-color:var(--laranja);transform:none;box-shadow:none}
+.filtros button[aria-pressed="true"]{
+  background:var(--azul-marinho);color:#fff;border-color:var(--azul-marinho);
+}
+body.divindade .filtros button[aria-pressed="true"]{background:#8a2b0e;border-color:#8a2b0e}
+#filtro-estado{min-height:1.4em;color:var(--cinzento);font-size:.95rem;margin:.2rem 0 0}
+.confianca{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;text-align:center}
+.confianca span{
+  font-weight:700;background:#fff8f0;border:1.5px solid #f0d9b5;
+  border-radius:999px;padding:.5rem 1rem;
+}
+details.card{padding-top:1.1rem;padding-bottom:1.1rem}
+details.card summary{cursor:pointer;font-weight:750;padding:.45rem 0;min-height:48px}
+details.card summary::marker{color:var(--laranja-escuro)}
+details summary{cursor:pointer;font-weight:700;padding:.35rem 0}
+[hidden]{display:none!important}
+label{display:block;font-weight:650;margin:1.05rem 0 .35rem}
+input,select,textarea{
+  width:100%;max-width:520px;min-height:52px;padding:.85rem 1.1rem;
+  font:inherit;font-size:1rem;
+  border:1.5px solid #b9cdea;border-radius:16px;background:#fff;color:var(--tinta);
+}
+textarea{min-height:auto}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(20,99,230,.4);outline-offset:1px;border-color:var(--azul-vivo)}
+input[type="checkbox"]{
+  width:1.3rem;height:1.3rem;min-height:0;padding:0;margin-right:.45rem;
+  vertical-align:-.25rem;accent-color:var(--laranja-botao);
+}
+label:has(>input[type="checkbox"]){font-weight:550;max-width:62ch}
 footer{
-  text-align:center;padding:2.2rem 1.25rem;color:#c9dbf7;font-size:.95rem;
+  text-align:center;padding:2.3rem 1.25rem 2.5rem;color:#d7e6fc;font-size:.97rem;line-height:1.9;
   background:linear-gradient(140deg,var(--azul-marinho),#0d3478);
   border-top:5px solid var(--laranja);border-radius:36px 36px 0 0;
 }
-footer a{color:#ffb287}
-body.divindade footer{background:linear-gradient(140deg,#8a2b0e,#b23c0a);color:#ffe9d2;border-top-color:#f59e0b}
-/* Mobile */
-@media (max-width:640px){
-  body{font-size:16px}
-  header{padding:2.3rem 1rem 2rem;border-radius:0 0 28px 28px}
-  header img{max-height:112px;border-radius:20px}
-  main{padding:1.5rem 1rem 2.5rem}
-  .card{padding:1.25rem 1.15rem;border-radius:20px}
-  button{width:100%;padding:1.05rem 1.2rem}
-  a>button{margin:.4rem 0}
-  footer{border-radius:28px 28px 0 0}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  button{transition:none}
-}
-
-/* HO Energia — laranja/preto (inspirado Canva, sem Natal permanente) */
+footer a{color:#ffb287;text-decoration-color:rgba(255,178,135,.55);white-space:nowrap}
+footer a:hover{color:#fff}
+body.divindade footer{background:linear-gradient(140deg,#6e1f06,#8a2b0e);color:#ffe9d2;border-top-color:#f59e0b}
+body.divindade footer a{color:#ffd9a8}
+footer.legal{margin-top:1rem}
 body.energia{background:radial-gradient(900px 480px at 85% -120px,rgba(242,101,34,.22),transparent 60%),#fff8f2}
-body.energia header{background:radial-gradient(620px 340px at 82% -60px,rgba(242,101,34,.55),transparent 65%),linear-gradient(140deg,#141414 0%,#2b1a10 55%,#7a2d08 120%);border-bottom-color:var(--laranja)}
+body.energia header{background:radial-gradient(620px 340px at 82% -60px,rgba(242,101,34,.5),transparent 65%),linear-gradient(140deg,#141414 0%,#2b1a10 55%,#6e2a06 120%);border-bottom-color:var(--laranja)}
 body.energia header p{color:#ffe3d1}
 body.energia h2{color:#7a2d08}
-body.energia .card{border-color:#f6ddc9}
-.card.preto{background:#161616;color:#f5f5f5;border:2px solid #fff;outline:1.5px solid #e8e8e8}
+body.energia .card{border-color:#f0d9c2}
+.card.preto{background:#161616;color:#f5f5f5;border:2px solid #fff;outline:1.5px solid #e0e0e0}
 .card.preto h2,.card.preto h3{color:#ffb287}
-.card.preto p{color:#e8e8e8}
-.grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
-.grelha .card{margin:0}
-.runa{background:#fff;border:2px dashed var(--laranja);border-radius:24px;padding:1.2rem 1.4rem;margin:1.2rem 0}
+.card.preto p{color:#ededed}
+.grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1.15rem;margin:1.25rem 0}
+.grelha .card{margin:0;height:100%}
+.runa{background:#fff;border:2px dashed var(--laranja);border-radius:24px;padding:1.25rem 1.45rem;margin:1.25rem 0}
 .runa strong{color:var(--laranja-escuro)}
-/* HO Consultoria — preto/branco/laranja corporativo */
 body.consultoria{background:#f7f7f5}
-body.consultoria header{background:linear-gradient(120deg,#111 0%,#1c1c1c 58%,#8a3a0d 130%);border-bottom-color:var(--laranja);text-align:left}
-body.consultoria header .hero{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+body.consultoria header{background:linear-gradient(120deg,#111 0%,#1c1c1c 58%,#7c340b 130%);border-bottom-color:var(--laranja);text-align:left}
+body.consultoria header .hero{max-width:var(--largura);margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+body.consultoria header .eyebrow{margin-top:0}
 body.consultoria header p{margin-left:0}
 body.consultoria h1{text-transform:uppercase;letter-spacing:.01em}
 body.consultoria h2{color:#161616}
-body.consultoria .card{border-color:#e3e3df;border-radius:18px}
+body.consultoria .card{border-color:#e0e0da;border-radius:18px}
 .card.estrategia{background:#161616;color:#f2f2f2}
-.card.estrategia h3{color:#ffb287}.card.estrategia p{color:#e6e6e6}
-.card.transformacao{background:linear-gradient(150deg,#ff7d38,var(--laranja));color:#fff;border-color:var(--laranja)}
+.card.estrategia h3{color:#ffb287}.card.estrategia p{color:#e8e8e8}
+.card.transformacao{background:linear-gradient(150deg,#c2410c,#9c3807);color:#fff;border-color:#9c3807}
 .card.transformacao h3{color:#fff}.card.transformacao p{color:#fff3ea}
-.faixa-laranja{background:linear-gradient(120deg,var(--laranja),var(--laranja-escuro));color:#fff;border-radius:24px;padding:1.8rem;margin:1.4rem 0;text-align:center}
+.faixa-laranja{background:linear-gradient(120deg,#c2410c,#9c3807);color:#fff;border-radius:24px;padding:clamp(1.5rem,4vw,2.1rem);margin:1.4rem 0;text-align:center;box-shadow:var(--sombra)}
 .faixa-laranja h2{color:#fff}
-.faixa-laranja a{color:#fff;text-decoration:underline}
-@media(max-width:640px){body.consultoria header{text-align:center}body.consultoria header .hero{grid-template-columns:1fr}body.consultoria header p{margin:.3rem auto 0}}
-
-.capa{max-width:220px;width:100%;border-radius:16px;display:block;margin:0 auto 12px}
-
-/* Capas dos packs: mosaico das capas reais dos livros incluídos */
-.capa-pack{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:260px;margin:0 auto 12px;padding:8px;background:linear-gradient(150deg,#ffb25e,#ff7d38);border-radius:18px;box-shadow:0 8px 22px rgba(180,90,20,.25)}
+.faixa-laranja a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.capa{
+  max-width:220px;width:100%;max-height:320px;object-fit:contain;
+  border-radius:16px;display:block;margin:0 auto 14px;
+  box-shadow:0 10px 26px rgba(110,31,6,.20);
+}
+.capa-pack{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:260px;margin:0 auto 14px;padding:8px;background:linear-gradient(150deg,#ffb25e,#ff7d38);border-radius:18px;box-shadow:0 8px 22px rgba(180,90,20,.25)}
 .capa-pack img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:#fff}
 .capa-pack--3 img:first-child{grid-row:span 2;aspect-ratio:auto}
+.capa-pack--4{grid-template-columns:1fr 1fr}
 .capa-pack--6{grid-template-columns:repeat(3,1fr);max-width:300px}
 .capa-pack figcaption{position:absolute;right:14px;bottom:14px;background:#161616;color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.06em;padding:.28rem .6rem;border-radius:999px}
-
-/* DIVINDADE conversão + legal (2026-12-27) */
-.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
-.filtros button{cursor:pointer}
-.filtros button[aria-pressed="true"]{outline:3px solid currentColor;outline-offset:2px}
-.confianca{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;text-align:center}
-.confianca span{font-weight:700}
-details.card summary{cursor:pointer;font-weight:700;padding:.25rem 0}
-footer.legal{margin-top:2rem;padding:1rem;text-align:center}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f97316;outline-offset:3px}
-[hidden]{display:none!important}
+@media (max-width:640px){
+  body{font-size:16px}
+  header{padding:2.2rem 1rem 2rem;border-radius:0 0 28px 28px}
+  header img{max-height:112px;border-radius:20px}
+  header p{font-size:1rem}
+  main{padding:1.5rem 1rem 2.6rem}
+  .card,main>section:not(.card):not(.grelha):not(:has(.grelha)){padding:1.3rem 1.15rem;border-radius:20px}
+  button{width:100%}
+  .filtros button{width:auto;flex:1 1 42%}
+  a:has(>button){display:block}
+  a>button{margin:.45rem 0}
+  .produto a[href*="paypal.com"]{flex-basis:100%}
+  footer{border-radius:28px 28px 0 0;padding:2rem 1rem 2.2rem}
+  footer a{white-space:normal}
+  body.consultoria header{text-align:center}
+  body.consultoria header .hero{grid-template-columns:1fr;gap:1.2rem}
+  body.consultoria header p{margin:.35rem auto 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  button,.grelha .card,.produto,main a[href*="paypal.com"]{transition:none}
+  button:hover,.grelha .card:hover,.produto:hover{transform:none}
+}
+@media print{
+  header,footer{box-shadow:none}
+  button,.filtros{display:none}
+  .card{box-shadow:none;break-inside:avoid}
+}
