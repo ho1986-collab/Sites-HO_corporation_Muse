@@ -774,3 +774,56 @@ body.grupo header p{text-wrap:balance}
   body.grupo header img{max-height:104px}
 }
 @media(prefers-reduced-motion:reduce){body.grupo .menu-principal a{transition:none}body.grupo .menu-principal a:hover{transform:none}}
+
+/* Página inicial — botão único «Empresas» (2026-12-29)
+   Substitui os 6 botões iniciais: tocar em Empresas lista as empresas
+   do grupo (DIVINDADE, HO Energia, HO Consultoria, HO Corporation),
+   com Autores e Segurança acessíveis no fundo da lista. */
+body.grupo .menu-empresas{display:flex;justify-content:center;margin:0 auto clamp(1.6rem,4vw,2.2rem)}
+body.grupo .empresas-menu{position:relative;z-index:30}
+body.grupo .empresas-menu>summary{
+  list-style:none;cursor:pointer;user-select:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-height:54px;min-width:min(78vw,300px);padding:.8rem 1.8rem;
+  background:#fff;color:var(--azul-marinho);border-radius:999px;
+  font-weight:850;font-size:1.08rem;letter-spacing:.02em;
+  box-shadow:0 12px 30px rgba(4,16,44,.35);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+body.grupo .empresas-menu>summary::-webkit-details-marker{display:none}
+body.grupo .empresas-menu>summary::after{
+  content:"";width:.55rem;height:.55rem;flex:0 0 auto;
+  border-right:3px solid var(--laranja-escuro);border-bottom:3px solid var(--laranja-escuro);
+  transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;
+}
+body.grupo .empresas-menu[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
+body.grupo .empresas-menu>summary:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(4,16,44,.42)}
+body.grupo .empresas-menu>summary:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+body.grupo .empresas-lista{
+  position:absolute;left:50%;top:calc(100% + .65rem);transform:translateX(-50%);
+  width:min(92vw,430px);background:#fff;border-radius:22px;padding:.55rem;
+  box-shadow:0 26px 60px rgba(4,16,44,.45);text-align:left;
+}
+body.grupo .empresas-lista>a{
+  display:flex;flex-direction:column;gap:.05rem;justify-content:center;
+  min-height:56px;padding:.65rem 1rem;border-radius:15px;
+  color:var(--azul-marinho);text-decoration:none;
+}
+body.grupo .empresas-lista>a strong{font-size:1.06rem;line-height:1.25}
+body.grupo .empresas-lista>a span{color:var(--cinzento);font-size:.9rem;font-weight:550;line-height:1.35}
+body.grupo .empresas-lista>a:hover,body.grupo .empresas-lista>a:focus-visible{background:#eef4fd;color:var(--azul-marinho)}
+body.grupo .empresas-areas{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  margin:.45rem 0 0;padding:.7rem 1rem .45rem;border-top:1.5px solid var(--borda);
+  color:var(--cinzento);font-size:.95rem;
+}
+body.grupo .empresas-areas a{color:#0f55c4;font-weight:750;text-decoration:none;padding:.35rem .2rem}
+body.grupo .empresas-areas a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){
+  body.grupo .menu-empresas{margin-bottom:1.5rem}
+  body.grupo .empresas-menu>summary{width:min(88vw,340px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.grupo .empresas-menu>summary,body.grupo .empresas-menu>summary::after{transition:none}
+  body.grupo .empresas-menu>summary:hover{transform:none}
+}
