@@ -12,6 +12,7 @@
 <section class="seccao proposta" id="proposta"><div><p class="eyebrow">Proposta</p><h2>Pedir proposta gratuita</h2><p>Preenche os dados, junta a fatura — 1 ou vários ficheiros (foto ou PDF) — e toca em <strong>Enviar</strong> para ir para o WhatsApp da HO Energia.</p><p>WhatsApp: <a href="https://wa.me/351911168607">+351 911 168 607</a><br>Email: <a href="mailto:ho.energia@icloud.com">ho.energia@icloud.com</a></p><p><a href="../../simulador-ho-energia/">Ou usa o simulador HO Energia</a></p></div>
 <form class="card formulario" onsubmit="return enviarFatura(event)">
 <label for="n">Nome</label><input id="n" required autocomplete="name">
+<label for="telefone">Telefone de contacto</label><input id="telefone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="ex.: 911 168 607">
 <label for="t">Tipo de cliente</label><select id="t"><option>Particular</option><option>Empresa</option></select>
 <label for="c">Consumo mensal aproximado (kWh, opcional)</label><input id="c" inputmode="numeric">
 <label for="v">Valor habitual da fatura (€, opcional)</label><input id="v" inputmode="decimal">
@@ -24,8 +25,8 @@
 <details><summary>O que preciso de enviar?</summary><p>Uma fatura recente chega para simular.</p></details></section>
 </main><footer>© Grupo HO Corporation · <a href="../../contactos/">Contactos</a></footer><script>
 function mostrarFicheiros(){var f=document.getElementById('faturas').files,l=document.getElementById('lista-faturas');l.innerHTML='';for(var i=0;i<f.length;i++){var li=document.createElement('li');li.textContent=f[i].name+' ('+Math.max(1,Math.round(f[i].size/1024))+' KB)';l.appendChild(li);}}
-function enviarFatura(e){e.preventDefault();var n=document.getElementById('n').value,t=document.getElementById('t').value,c=document.getElementById('c').value,v=document.getElementById('v').value,f=Array.prototype.slice.call(document.getElementById('faturas').files),estado=document.getElementById('estado-envio');
-var m='Olá HO Energia, sou '+n+'. Quero uma proposta de energia ('+t+').';if(c)m+=' Consumo aprox.: '+c+' kWh/mês.';if(v)m+=' Valor da fatura: '+v+'€.';
+function enviarFatura(e){e.preventDefault();var n=document.getElementById('n').value,tel=document.getElementById('telefone').value,t=document.getElementById('t').value,c=document.getElementById('c').value,v=document.getElementById('v').value,f=Array.prototype.slice.call(document.getElementById('faturas').files),estado=document.getElementById('estado-envio');
+var m='Olá HO Energia, sou '+n+'. Quero uma proposta de energia ('+t+').';if(c)m+=' Telefone de contacto: '+tel+'.';if(c)m+=' Consumo aprox.: '+c+' kWh/mês.';if(v)m+=' Valor da fatura: '+v+'€.';
 if(f.length)m+=' Envio '+f.length+(f.length===1?' ficheiro da fatura: ':' ficheiros da fatura: ')+f.map(function(x){return x.name;}).join(', ')+'.';else m+=' Vou enviar a fatura a seguir.';
 function abrirWhatsApp(){window.open('https://wa.me/351911168607?text='+encodeURIComponent(m),'_blank');}
 if(f.length&&navigator.canShare&&navigator.canShare({files:f})){estado.textContent='A abrir a partilha — escolhe o WhatsApp e a conversa da HO Energia (+351 911 168 607).';navigator.share({title:'HO Energia — fatura para simulação',text:m,files:f}).then(function(){estado.textContent='Partilha concluída. Obrigado!';}).catch(function(err){if(err&&err.name==='AbortError'){estado.textContent='Envio cancelado — os ficheiros continuam selecionados.';}else{estado.textContent='A partilha falhou; abrimos o WhatsApp para anexares os ficheiros na conversa.';abrirWhatsApp();}});}
