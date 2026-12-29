@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Autores | DIVINDADE</title>
-<meta name="description" content="Registe-se como autor DIVINDADE: livros infantis de colorir e histórias. Candidatura avaliada manualmente.">
+<meta name="description" content="Registo de Autor DIVINDADE: livros infantis de colorir e histórias. Registe-se e receba confirmação imediata.">
 <meta property="og:image" content="https://ho1986-collab.github.io/Sites-HO_corporation_Muse/assets/logotipos/novo%20divindade.png">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../assets/style.css">
@@ -15,20 +15,20 @@
 <img src="../assets/logotipos/novo%20divindade.png" alt="DIVINDADE">
 <p class="eyebrow">DIVINDADE</p>
 <h1>Quer publicar connosco?</h1>
-<p>Registe a sua candidatura de autor. Cada proposta é avaliada manualmente: o registo não é publicação automática nem cede direitos. Se for aprovado, conversamos sobre a obra, o contrato e a ligação aos ficheiros.</p>
+<p><strong>Registo de Autor:</strong> preencha o formulário e receba confirmação imediata nesta página. O registo não cede direitos; a publicação de cada livro exige contrato escrito e verificação da obra.</p>
 </header>
 <main>
 <section class="card">
 <h2>Como funciona</h2>
 <ol>
 <li>Envie o registo abaixo (nome, email e obra).</li>
-<li>Avaliamos manualmente e respondemos por email.</li>
+<li>Recebe confirmação imediata do registo e contactamos pelo email indicado com os próximos passos (painel do autor e ligação aos ficheiros).</li>
 <li>Se houver acordo escrito, definimos produção, preço, comissões (80% autor / 20% DIVINDADE sobre o preço sem IVA) e entrega.</li>
 </ol>
 <p>Não envie o livro completo nesta fase. Nunca ceda direitos sem contrato escrito.</p>
 </section>
 <section class="card">
-<h2>Registo de autor</h2>
+<h2>Registo de Autor</h2>
 <form id="registo-autor" novalidate>
 <label>Nome completo *<input name="nome" required maxlength="120" autocomplete="name"></label>
 <label>Email *<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
@@ -39,8 +39,9 @@
 <label>Sinopse / ideia<textarea name="sinopse" rows="4" maxlength="2000" placeholder="Idade-alvo, línguas e estado da obra (ideia, rascunho ou concluída)."></textarea></label>
 <label>Sobre si (opcional)<textarea name="bio" rows="3" maxlength="1000"></textarea></label>
 <p hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
-<label><input type="checkbox" name="consentimento" required> Aceito ser contactado sobre esta candidatura e li a <a href="../privacidade/">política de privacidade</a>. *</label>
-<p><button type="submit" id="enviar">Enviar registo</button></p>
+<label><input type="checkbox" name="consentimento" required> Aceito ser contactado sobre este Registo de Autor e li a <a href="../privacidade/">política de privacidade</a>. *</label>
+<p><button type="submit" id="enviar">Registar como autor</button></p>
+<div id="confirmacao" role="status" aria-live="polite" tabindex="-1" hidden></div>
 <p id="estado" role="status" aria-live="polite" tabindex="-1"></p>
 <p>Se o registo falhar, fale connosco no <a href="https://wa.me/351911168607?text=Ol%C3%A1%2C%20quero%20registar-me%20como%20autor%20DIVINDADE.">WhatsApp +351 911 168 607</a>.</p>
 </form>
@@ -72,14 +73,31 @@
     };
     botao.disabled = true;
     estado.textContent = 'A enviar…';
-    fetch('https://divindade-vendas.hocorporation.workers.dev/autores/candidatura', {
+    fetch('https://divindade-vendas.hocorporation.workers.dev/autores/registo', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(corpo)
     }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { r: r, d: d }; });
+    }).then(function (x) {
+      var r = x.r, d = x.d;
       if (r.status === 202) {
+        var emailRegisto = corpo.email;
         form.reset();
-        estado.textContent = 'Registo recebido. Avaliamos manualmente e respondemos por email.';
+        var c = d.confirmacao || {};
+        var caixa = document.getElementById('confirmacao');
+        caixa.hidden = false; caixa.innerHTML = '';
+        var h = document.createElement('h3'); h.textContent = '✅ ' + (c.titulo || 'Registo de Autor confirmado');
+        var p1 = document.createElement('p'); p1.textContent = c.mensagem || 'O seu Registo de Autor foi recebido e ficou guardado.';
+        var p2 = document.createElement('p'); p2.textContent = 'Email do registo: ' + emailRegisto;
+        caixa.append(h, p1, p2);
+        if (c.proximos_passos && c.proximos_passos.length) {
+          var ol = document.createElement('ol');
+          c.proximos_passos.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.append(li); });
+          caixa.append(ol);
+        }
+        estado.textContent = 'Registo de Autor confirmado. Guarde esta confirmação.';
+        caixa.focus();
       } else if (r.status === 429) {
         estado.textContent = 'Demasiadas tentativas. Aguarde um pouco e tente outra vez, ou fale no WhatsApp.';
       } else if (r.status === 503) {
@@ -91,7 +109,7 @@
       estado.textContent = 'Sem ligação ao registo. Fale connosco no WhatsApp.';
     }).finally(function () {
       botao.disabled = false;
-      estado.focus();
+      if (document.getElementById('confirmacao').hidden) estado.focus();
     });
   });
 })();
