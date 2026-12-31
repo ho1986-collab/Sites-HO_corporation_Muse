@@ -1,0 +1,32 @@
+OK 11 páginas dev
+OK autores/index.html SEO completo
+OK autores/index.html acessível/nav
+OK blog-jubatus/index.html SEO completo
+OK blog-jubatus/index.html acessível/nav
+OK index.html SEO completo
+OK index.html acessível/nav
+OK loja-divindade/index.html SEO completo
+OK loja-divindade/index.html acessível/nav
+OK seguranca/index.html SEO completo
+OK seguranca/index.html acessível/nav
+OK sites/divindade/index.html SEO completo
+OK sites/divindade/index.html acessível/nav
+OK sites/ho-consultoria/index.html SEO completo
+OK sites/ho-consultoria/index.html acessível/nav
+OK sites/ho-consultoria/insights/custos-sob-controlo-por-onde-comecar/index.html SEO completo
+OK sites/ho-consultoria/insights/custos-sob-controlo-por-onde-comecar/index.html acessível/nav
+OK sites/ho-consultoria/insights/decidir-prioridades-sem-perder-o-rumo/index.html SEO completo
+OK sites/ho-consultoria/insights/decidir-prioridades-sem-perder-o-rumo/index.html acessível/nav
+OK sites/ho-consultoria/insights/desafios-que-se-transformam-em-crescimento/index.html SEO completo
+OK sites/ho-consultoria/insights/desafios-que-se-transformam-em-crescimento/index.html acessível/nav
+OK sites/ho-corporation/index.html SEO completo
+OK sites/ho-corporation/index.html acessível/nav
+OK loja mantém links PayPal (>=34 ocorrências)
+OK loja conversões PayPal marcadas
+OK analytics sem PII/campos
+OK sitemap 11 URLs sem gestao
+OK robots exclui gestao
+OK 37 imagens otimizadas
+OK redução imagens >40%
+
+30 OK, 0 falhas; imagens 6534968 -> 3457728 bytes

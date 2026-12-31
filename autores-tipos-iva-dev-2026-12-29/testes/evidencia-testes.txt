@@ -1,0 +1,52 @@
+Testes tipos autor IVA v18 — 2026-12-29
+
+OK particular: autor 4,79 sem IVA
+OK particular: DIVINDADE retem IVA 0,36
+OK particular: transferir 4,79
+OK eni: 80/20 sem IVA mantem-se
+OK eni: autor recebe com IVA e entrega-o
+OK eni: transferir 5,15 (4,79+0,36)
+OK eni: soma fecha 6,35
+OK empresa: 80/20 sem IVA mantem-se
+OK empresa: autor recebe com IVA e entrega-o
+OK empresa: transferir 5,15 (4,79+0,36)
+OK empresa: soma fecha 6,35
+OK sem tipo: sem responsabilidade/transferencia assumida
+OK sem taxa IVA: por_definir_iva
+OK aliases tipo
+OK NIF PT checksum
+OK sem tipo_autor recusado
+OK particular sem NIF aceite
+OK sem confirmacao tipo recusado
+OK ENI sem nome fiscal recusado
+OK ENI sem NIF recusado
+OK empresa NIF invalido recusado
+OK empresa valida com dados fiscais
+OK resumo: transferir total 9,94
+OK resumo: IVA autor 0,36 / IVA DIVINDADE 0,36
+OK health v18
+OK registo ENI aprovado automatico com tipo
+OK email token explica IVA do ENI
+OK re-registo nao muda tipo sem autenticacao
+OK antigo sem tipo: preenche particular + aprova
+OK painel autor: tipo fiscal + valor a transferir
+OK painel: mudar particular->empresa
+OK lote empresa: transfere 5,15 com IVA
+OK lote sem snapshot IVA bloqueado
+OK formulario: 3 tipos + nome fiscal/NIF + confirmacao
+
+34 OK, 0 falhas
+
+Regressao aprovacao automatica v17->v18
+OK health v18
+OK registo aprovado automatico
+OK token so por email, nao na resposta
+OK hash token != token claro
+OK historico sistema
+OK duplicado sem novo token
+OK 2a obra aprovado sem novo token
+OK pendente antigo aprovado+token
+OK suspenso nao reativado
+OK flag false manual
+
+10 OK, 0 falhas

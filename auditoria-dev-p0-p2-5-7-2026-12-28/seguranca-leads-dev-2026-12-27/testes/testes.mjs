@@ -1,0 +1,11 @@
+import{validarLead,podeAceder,transicaoValida}from'../backend/leads-central-dev.js';
+import assert from'node:assert';
+assert.equal(validarLead({empresa:'consultoria',nome:'Ana',email:'a@b.pt',consentimento:true}),null);
+assert.equal(validarLead({empresa:'x',nome:'Ana',email:'a@b.pt',consentimento:true}),'empresa_invalida');
+assert.equal(validarLead({empresa:'energia',nome:'Ana',email:'a@b.pt',consentimento:true,website:'spam'}),'spam');
+assert.equal(podeAceder('comercial_energia','energia'),true);
+assert.equal(podeAceder('comercial_energia','consultoria'),false);
+assert.equal(podeAceder('admin','divindade'),true);
+assert.equal(transicaoValida('novo','contactado'),true);
+assert.equal(transicaoValida('ganho','novo'),false);
+console.log('8/8 OK');

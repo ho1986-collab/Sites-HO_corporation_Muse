@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador HO Energia (desenvolvimento)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --fundo: #f6f7f9; --cartao: #ffffff; --texto: #1c2430; --suave: #5a6577;
+    --linha: #d9dee7; --destaque: #0b5cad; --ok: #146c2e; --alerta: #9a3412;
+    --raio: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .intro { color: var(--suave); margin: 0 0 20px; }
+  .grelha { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) {
+    .grelha.duas { grid-template-columns: 1fr 1fr; }
+  }
+  section.cartao {
+    background: var(--cartao); border: 1px solid var(--linha);
+    border-radius: var(--raio); padding: 18px; margin-bottom: 16px;
+  }
+  label { display: block; font-size: .9rem; font-weight: 600; margin: 12px 0 4px; }
+  label:first-of-type { margin-top: 0; }
+  .ajuda { font-size: .82rem; color: var(--suave); font-weight: 400; }
+  input, select {
+    width: 100%; padding: 10px 12px; font-size: 1rem;
+    border: 1px solid var(--linha); border-radius: 8px; background: #fff; color: inherit;
+  }
+  input:focus, select:focus { outline: 2px solid var(--destaque); outline-offset: 1px; }
+  button.calcular {
+    width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 700;
+    background: var(--destaque); color: #fff; border: 0; border-radius: var(--raio);
+    cursor: pointer;
+  }
+  .erro {
+    display: none; background: #fdf0ec; border: 1px solid #f0c4b4; color: var(--alerta);
+    border-radius: var(--raio); padding: 12px 16px; margin-bottom: 16px;
+  }
+  .tabela-envolvente { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 420px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--linha); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.total td { font-weight: 700; border-top: 2px solid var(--linha); }
+  .diferenca { font-size: 1.05rem; font-weight: 700; margin: 16px 0 4px; }
+  .diferenca.positiva { color: var(--ok); }
+  .diferenca.negativa { color: var(--alerta); }
+  .aviso { color: var(--alerta); font-size: .92rem; }
+  .nota { color: var(--suave); font-size: .9rem; }
+  a.whatsapp {
+    display: block; text-align: center; padding: 14px; margin-top: 16px;
+    background: #1faa55; color: #fff; font-weight: 700; text-decoration: none;
+    border-radius: var(--raio);
+  }
+  a.whatsapp[aria-disabled="true"] { background: #9db8a8; pointer-events: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Simulador HO Energia</h1>
+  <p class="intro">
+    Compare a sua tarifa atual com uma proposta, com os valores da sua fatura.
+    É uma <strong>estimativa com valores introduzidos, confirmar fatura/condições</strong> —
+    não é uma promessa de poupança.
+  </p>
+
+  <form id="formulario" novalidate>
+    <section class="cartao" aria-labelledby="titulo-fatura">
+      <h2 id="titulo-fatura">Dados da fatura</h2>
+      <label for="consumo">Consumo no período (kWh)</label>
+      <input id="consumo" name="consumo" inputmode="decimal" autocomplete="off" required>
+      <label for="dias">Dias do período <span class="ajuda">(1 a 366)</span></label>
+      <input id="dias" name="dias" inputmode="numeric" autocomplete="off" required>
+      <label for="potencia">Potência contratada (kVA)</label>
+      <input id="potencia" name="potencia" inputmode="decimal" autocomplete="off" required>
+      <label for="iva">IVA (%) <span class="ajuda">— opcional; se deixar vazio, o cálculo usa 0% e assinala</span></label>
+      <input id="iva" name="iva" inputmode="decimal" autocomplete="off">
+    </section>
+
+    <div class="grelha duas">
+      <section class="cartao" aria-labelledby="titulo-atual">
+        <h2 id="titulo-atual">Tarifa atual</h2>
+        <label for="atual-preco">Preço da energia (€/kWh)</label>
+        <input id="atual-preco" inputmode="decimal" autocomplete="off" required>
+        <label for="atual-termo-tipo">Termo de potência</label>
+        <select id="atual-termo-tipo">
+          <option value="kva">€/kVA/dia</option>
+          <option value="dia">€/dia (valor fechado)</option>
+        </select>
+        <label for="atual-termo">Valor do termo de potência</label>
+        <input id="atual-termo" inputmode="decimal" autocomplete="off" required>
+        <label for="atual-outros">Outros custos fixos no período (€) <span class="ajuda">— opcional</span></label>
+        <input id="atual-outros" inputmode="decimal" autocomplete="off">
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-proposta">
+        <h2 id="titulo-proposta">Tarifa proposta</h2>
+        <label for="proposta-preco">Preço da energia (€/kWh)</label>
+        <input id="proposta-preco" inputmode="decimal" autocomplete="off" required>
+        <label for="proposta-termo-tipo">Termo de potência</label>
+        <select id="proposta-termo-tipo">
+          <option value="kva">€/kVA/dia</option>
+          <option value="dia">€/dia (valor fechado)</option>
+        </select>
+        <label for="proposta-termo">Valor do termo de potência</label>
+        <input id="proposta-termo" inputmode="decimal" autocomplete="off" required>
+        <label for="proposta-outros">Outros custos fixos no período (€) <span class="ajuda">— opcional</span></label>
+        <input id="proposta-outros" inputmode="decimal" autocomplete="off">
+      </section>
+    </div>
+
+    <div class="erro" id="erro" role="alert"></div>
+    <button class="calcular" type="submit">Calcular estimativa</button>
+  </form>
+
+  <section class="cartao" id="resultado" hidden aria-labelledby="titulo-resultado" style="margin-top:16px">
+    <h2 id="titulo-resultado">Resultado da estimativa</h2>
+    <div class="tabela-envolvente">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Atual</th><th scope="col">Proposta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Energia</td><td id="r-atual-energia"></td><td id="r-proposta-energia"></td></tr>
+          <tr><td>Potência</td><td id="r-atual-potencia"></td><td id="r-proposta-potencia"></td></tr>
+          <tr><td>Outros custos fixos</td><td id="r-atual-outros"></td><td id="r-proposta-outros"></td></tr>
+          <tr><td>Subtotal (sem IVA)</td><td id="r-atual-subtotal"></td><td id="r-proposta-subtotal"></td></tr>
+          <tr><td>IVA</td><td id="r-atual-iva"></td><td id="r-proposta-iva"></td></tr>
+          <tr class="total"><td>Total do período</td><td id="r-atual-total"></td><td id="r-proposta-total"></td></tr>
+          <tr><td>Equivalente mensal (30,44 dias)</td><td id="r-atual-mensal"></td><td id="r-proposta-mensal"></td></tr>
+          <tr><td>Equivalente anual</td><td id="r-atual-anual"></td><td id="r-proposta-anual"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="diferenca" id="diferenca"></p>
+    <p class="aviso" id="avisos"></p>
+    <p class="nota">
+      Estimativa com valores introduzidos, confirmar fatura/condições.
+      Não inclui descontos, campanhas, taxas ou impostos não introduzidos,
+      e o consumo futuro pode variar.
+    </p>
+    <a class="whatsapp" id="whatsapp" href="#" target="_blank" rel="noopener" aria-disabled="true">
+      Enviar resumo por WhatsApp
+    </a>
+    <p class="nota">O botão abre o WhatsApp com o resumo preenchido; nada é enviado automaticamente.</p>
+  </section>
+</main>
+
+<script type="module">
+import { calcularSimulacao } from "./simulador.js";
+
+const eur = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" });
+const num = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 2 });
+const $ = (id) => document.getElementById(id);
+
+// Aceita vírgula decimal (pt-PT). Vazio devolve undefined (campo opcional).
+function lerNumero(id) {
+  const texto = $(id).value.trim().replace(/\s/g, "").replace(",", ".");
+  if (texto === "") return undefined;
+  return Number(texto);
+}
+
+function lerTarifa(prefixo) {
+  const tarifa = { precoEnergiaEurKwh: lerNumero(`${prefixo}-preco`) };
+  const termo = lerNumero(`${prefixo}-termo`);
+  if ($(prefixo + "-termo-tipo").value === "kva") {
+    tarifa.termoPotenciaEurKvaDia = termo;
+  } else {
+    tarifa.termoPotenciaEurDia = termo;
+  }
+  const outros = lerNumero(`${prefixo}-outros`);
+  if (outros !== undefined) tarifa.outrosCustosFixosEur = outros;
+  return tarifa;
+}
+
+function preencher(prefixo, valores) {
+  $(`r-${prefixo}-energia`).textContent = eur.format(valores.energiaEur);
+  $(`r-${prefixo}-potencia`).textContent = eur.format(valores.potenciaEur);
+  $(`r-${prefixo}-outros`).textContent = eur.format(valores.outrosCustosFixosEur);
+  $(`r-${prefixo}-subtotal`).textContent = eur.format(valores.subtotalEur);
+  $(`r-${prefixo}-iva`).textContent = eur.format(valores.ivaEur);
+  $(`r-${prefixo}-total`).textContent = eur.format(valores.totalPeriodoEur);
+  $(`r-${prefixo}-mensal`).textContent = eur.format(valores.mensalEquivalenteEur);
+  $(`r-${prefixo}-anual`).textContent = eur.format(valores.anualEur);
+}
+
+$("formulario").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const erro = $("erro");
+  erro.style.display = "none";
+
+  const input = {
+    consumoKwh: lerNumero("consumo"),
+    dias: lerNumero("dias"),
+    potenciaKva: lerNumero("potencia"),
+    atual: lerTarifa("atual"),
+    proposta: lerTarifa("proposta"),
+  };
+  const iva = lerNumero("iva");
+  if (iva !== undefined) input.ivaPercentagem = iva;
+
+  let resultado;
+  try {
+    resultado = calcularSimulacao(input);
+  } catch (e) {
+    erro.textContent = `Verifique os valores: ${e.message}`;
+    erro.style.display = "block";
+    $("resultado").hidden = true;
+    return;
+  }
+
+  preencher("atual", resultado.atual);
+  preencher("proposta", resultado.proposta);
+
+  const diferenca = $("diferenca");
+  const pct = resultado.diferenca.percentagem;
+  const pctTexto = pct === null ? "" : ` (${num.format(Math.abs(pct))}%)`;
+  if (resultado.poupanca) {
+    diferenca.className = "diferenca positiva";
+    diferenca.textContent =
+      `Nesta estimativa, a proposta fica ${eur.format(resultado.poupanca.periodoEur)}${pctTexto} ` +
+      `abaixo da atual no período (${eur.format(resultado.poupanca.mensalEur)}/mês equivalente).`;
+  } else if (resultado.diferenca.periodoEur < 0) {
+    diferenca.className = "diferenca negativa";
+    diferenca.textContent =
+      `Nesta estimativa, a proposta fica ${eur.format(Math.abs(resultado.diferenca.periodoEur))}${pctTexto} ` +
+      `acima da atual no período.`;
+  } else {
+    diferenca.className = "diferenca";
+    diferenca.textContent = "Nesta estimativa, as duas tarifas ficam iguais no período.";
+  }
+  $("avisos").textContent = resultado.avisos.join(" ");
+
+  const resumo = [
+    "Olá, fiz uma simulação no simulador HO Energia e gostaria de confirmar as condições.",
+    `Consumo: ${num.format(resultado.entrada.consumoKwh)} kWh em ${resultado.entrada.dias} dias; ` +
+      `potência ${num.format(resultado.entrada.potenciaKva)} kVA; ` +
+      (resultado.entrada.ivaIndicado
+        ? `IVA ${num.format(resultado.entrada.ivaPercentagem)}%.`
+        : "IVA não indicado (cálculo a 0%)."),
+    `Atual: ${eur.format(resultado.atual.totalPeriodoEur)} no período ` +
+      `(${eur.format(resultado.atual.mensalEquivalenteEur)}/mês equivalente).`,
+    `Proposta: ${eur.format(resultado.proposta.totalPeriodoEur)} no período ` +
+      `(${eur.format(resultado.proposta.mensalEquivalenteEur)}/mês equivalente).`,
+    resultado.poupanca
+      ? `Diferença estimada: ${eur.format(resultado.poupanca.periodoEur)}${pctTexto} a favor da proposta.`
+      : resultado.diferenca.periodoEur < 0
+        ? `Diferença estimada: ${eur.format(Math.abs(resultado.diferenca.periodoEur))}${pctTexto} a favor da atual.`
+        : "Diferença estimada: 0 €.",
+    "Estimativa com valores introduzidos, a confirmar com a fatura e as condições.",
+  ].join("\n");
+
+  const whatsapp = $("whatsapp");
+  whatsapp.href = `https://wa.me/351911168607?text=${encodeURIComponent(resumo)}`;
+  whatsapp.removeAttribute("aria-disabled");
+
+  $("resultado").hidden = false;
+  $("resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+</script>
+</body>
+</html>

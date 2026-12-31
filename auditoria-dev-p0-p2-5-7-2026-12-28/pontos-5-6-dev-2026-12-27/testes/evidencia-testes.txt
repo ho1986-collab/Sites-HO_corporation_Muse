@@ -1,0 +1,196 @@
+== testes/testes-pontos-5-6-v15.mjs
+OK health v15
+OK processar entrega enviada
+OK email em ingles pelo titulo
+OK idempotency-key no email
+OK historico enviado
+OK cancelar enviado recusado 409
+OK reenvio novo ciclo
+OK reenvio nova idempotency-key
+OK falhado apos max tentativas
+OK alerta entrega falhada
+OK cancelar falhado ok
+OK reenviar sem ficheiro 422
+OK reparar caminho invalido 400
+OK reparar volta a pendente
+OK reparada entregue
+OK email PT por defeito
+OK listagem mascarada sem link/caminho
+OK estado invalido 400
+OK entrega inexistente 404
+OK pendente->suspenso invalido 409
+OK aprovar ok
+OK historico autor registado
+OK notificacao decisao na outbox
+OK aprovar aprovado invalido 409
+OK suspender revoga token e inativa livro
+OK token suspenso ja nao autentica
+OK suspenso->aprovado reativa
+OK aprovado->rejeitado invalido 409
+OK suspenso->rejeitado ok
+OK rejeitado->pendente reabrir
+OK autor inexistente 404
+OK detalhe com historico
+OK checklist aponta em falta
+OK checklist passos manuais loja/paypal
+OK checklist pronto publicar
+OK fila editorial contagens
+OK backup historicos 5+6
+
+37 OK, 0 falhas
+== testes/testes-p0-v15.mjs
+OK health v15
+OK gestao shell protegida sem dados/token
+OK leads sem token 401
+OK leads token errado 401
+OK lead consultoria 201 referencia
+OK lead energia 201
+OK lead sem consentimento 400
+OK validarLead honeypot
+OK transicoes lead
+OK notificacoes confirmacao+interno enviadas mock
+OK token papel criado uma vez
+OK token guardado so hash
+OK comercial ve so consultoria
+OK comercial bloqueado energia 403
+OK comercial bloqueado vendas 403
+OK comercial bloqueado backup 403
+OK lead estado atualizado
+OK lead retrocesso invalido 400
+OK historico lead registado
+OK csv leads admin 2 empresas
+OK audit log registado
+OK token revogado
+OK token revogado 401
+{"ok":true,"received":true,"duplicate":false,"event_id":"EV1","event_type":"PAYMENT.CAPTURE.COMPLETED","resource_id":"TX-P0-1","status":"COMPLETED","venda_registada":true,"venda_duplicada":false,"delivery_status":"pendente","assinatura":"SUCCESS","action":"venda_e_entrega_guardadas_d1"}
+OK webhook venda registada
+OK entrega automatica enviada com link Dropbox
+OK email entrega chamado
+OK webhook duplicado idempotente
+OK uma so venda apos duplicado
+OK backup checksum+contagens
+OK backup sem token hashes
+OK backup verificar dry-run ok
+OK backup adulterado 400
+
+32 OK, 0 falhas
+== testes/testes-p1-v15.mjs
+OK health v15
+OK contratos vazio inicial
+OK resumoComissoes soma
+OK contrato rascunho so hash
+OK texto integral nao guardado na BD
+OK aceitar rascunho recusado 409
+OK ativar sem revisao juridica 422
+OK ativar com revisao ok
+OK autor ve contrato ativo
+OK aceite registado
+OK aceite duplicado idempotente
+OK detalhe autor com resumo+aceite
+OK extrato csv
+OK extrato autor so seu
+OK detalhe inexistente 404
+OK pagamento registado total 8.18
+OK segundo lote sem pendentes livres 409
+OK pago sem referencia externa 400
+OK pago com referencia
+OK comissoes marcadas pagas
+OK anular pago recusado 409
+OK partilhas sincronizadas catalogo
+OK listagem sem links/caminhos
+OK criar sem token 503 nada criado
+OK criar partilhas mock 2
+OK estado criado refletido
+OK backup inclui tabelas P1
+OK restauro simulado plano
+OK restauro simulado nao escreveu
+OK restauro adulterado 400
+
+30 OK, 0 falhas
+== testes/testes-autores-v15.mjs
+OK health v15
+OK preflight origem site 204+cors
+OK preflight origem estranha 403 sem cors
+OK cors helper vazio estranho
+OK janela hora/dia
+OK candidatura 202 + cors
+OK duplicado pendente 202 sem nova linha
+OK mesmo email outra obra ok
+OK honeypot 400
+OK email invalido 400
+OK rate IP 429 + retry-after
+OK email 3a candidatura ok
+OK rate email 429
+OK rate sem PII em claro
+OK sem flag fechado 503
+
+15 OK, 0 falhas
+== testes/testes-dashboard-v15.mjs
+OK health v15
+OK sem token 401
+OK token errado 401
+OK sem ADMIN_TOKEN 503
+OK dashboard filtros/exportar/sair
+OK dashboard sem token no HTML/CSP nonce
+OK periodo invalido helper
+OK csv anti-formula
+OK schema criado
+OK resumo EUR vendas/receita/comissoes
+OK mock USD por atribuir
+OK por autor Ana + sem autor (por moeda)
+OK por produto
+OK por dia 2 dias EUR/USD
+OK atribuicao comissao/divindade/por_atribuir
+OK sem PII/links na resposta
+OK opcoes filtros
+OK filtro autor
+OK filtro por_atribuir inclui mock+antiga
+OK filtro produto
+OK pesquisa transacao
+OK periodo invalido 400
+OK formato invalido 400
+OK csv attachment+sem PII+anti-formula
+
+24 OK, 0 falhas
+== testes/testes-regressao-v15.mjs
+OK caminho pdf ok
+OK caminho traversal rejeita
+OK caminho relativo rejeita
+OK extensao errada rejeita
+OK submissao valida
+OK preco invalido
+OK estado rascunho->submetido
+OK estado rascunho->publicado invalido
+OK estado aprovado->publicado
+OK estado publicado->retirado
+OK comissao 80/20 sem IVA 6%
+OK dropbox fechado sem segredos
+OK dropbox configurado
+OK token cifrado nao expoe claro
+OK decifrar recupera token
+OK candidatura 202
+OK token antes aprovar 409
+OK aprovar autor
+OK token emitido uma vez
+OK autor sem token 401
+OK painel dados autor
+OK pagina painel autor
+OK pagina dashboard admin
+OK submissao rascunho 201
+OK publicar rascunho 409
+OK submeter sem contrato 400
+OK submeter com contrato
+OK admin analisar
+OK admin aprovar
+OK admin publicar
+OK publicado ativa livro_autor 80/20
+OK retirar inativa livro_autor
+OK dropbox fechado 503
+OK url autorizacao dropbox offline
+OK callback liga dropbox cifrado
+OK state reutilizado rejeitado
+OK desligar apaga token cifrado
+OK revogar token
+OK token revogado 401
+
+39 OK, 0 falhas

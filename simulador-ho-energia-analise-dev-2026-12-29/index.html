@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HO Energia — Simulador Uni-Fatura</title>
+<style>
+:root{--bg:#0b1026;--card:#fff;--ink:#14182b;--laranja:#f28c13;--verde:#37b24d;--mut:#5b6070}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#2a3566,var(--bg));color:#fff}
+header{text-align:center;padding:22px 16px 6px}header img{width:110px;height:110px;object-fit:contain;border-radius:50%}
+h1{margin:8px 0 2px;font-size:1.6rem}.slogan{color:var(--laranja);font-weight:700;font-size:1.15rem}
+main{max-width:980px;margin:0 auto;padding:14px 14px 50px}
+section{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 30px #0006}
+h2{margin:0 0 4px;font-size:1.2rem}.ajuda{color:var(--mut);font-size:.9rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-size:.86rem;font-weight:600}input,select{width:100%;margin-top:5px;padding:11px;border:1px solid #ccd;border-radius:12px;font-size:1rem}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.seg button,.acao{border:0;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;background:#e8eaf2;color:var(--ink)}
+.seg button.on{background:var(--verde);color:#fff}.acao{background:var(--verde);color:#fff;width:100%;margin-top:14px}
+.acao.sec{background:#e8eaf2;color:var(--ink);width:auto;margin:8px 8px 0 0;padding:10px 16px;font-size:.92rem}
+details{border:1px solid #e2e4ee;border-radius:14px;padding:10px 14px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;font-size:1.02rem}.estado{font-weight:400;color:var(--mut);font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{padding:9px 8px;border-bottom:1px solid #e6e8f0;text-align:right}
+th:first-child,td:first-child{text-align:left}.melhor{background:#eaf7ee;font-weight:700}.pos{color:#137333}.neg{color:#b3261e}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:#f4f5fb;border-radius:14px;padding:12px}.kpi b{display:block;font-size:1.25rem}
+.obs li{margin:6px 0}.erro{background:#fdecea;color:#7a1a14;border-radius:12px;padding:12px;display:none}
+.nota{font-size:.85rem;color:var(--mut)}.alerta{background:#fff3cd;color:#664d03;border:2px solid #f2c94c;border-radius:14px;padding:12px 14px;font-weight:700;margin:12px auto;max-width:980px}.alerta.sec{margin:0 0 12px;max-width:none}.sim{color:#b3261e;font-weight:700}@media(max-width:640px){th,td{padding:7px 4px;font-size:.85rem}}
+</style></head><body>
+<header>
+<img src="../../logotipos/HO-Energia.jpg" alt="HO Energia">
+<h1>Simulador Uni-Fatura</h1><div class="slogan">Energia em acção!</div>
+<p>Análise da fatura + comparação das comercializadoras</p>
+</header>
+<div class="alerta" id="aviso-simuladas"></div>
+<main>
+<section><h2>1 · Dados do cliente</h2>
+<p class="ajuda">Inseridos por ti a partir da fatura (Uni-Fatura).</p>
+<div class="seg" id="segmento">
+<button type="button" data-v="particular" class="on">Particulares</button>
+<button type="button" data-v="empresa">Empresas</button></div>
+<div class="seg" id="ciclo">
+<button type="button" data-v="simples">Simples</button>
+<button type="button" data-v="bi">Bi-Horário</button>
+<button type="button" data-v="tri" class="on">Tri-Horário</button></div>
+<div class="grid">
+<label>Potência (kVA)<input id="potencia" type="number" step="0.01" min="0" inputmode="decimal" placeholder="ex.: 6,90"></label>
+<label>Dias do período<input id="dias" type="number" step="1" min="1" max="366" placeholder="ex.: 30"></label>
+<label>IVA (%)<input id="iva" type="number" step="0.1" min="0" max="100" placeholder="da fatura"></label>
+<label id="l-ponta">Consumo Ponta (kWh)<input id="c-ponta" type="number" step="0.01" min="0"></label>
+<label id="l-cheia">Consumo Cheia (kWh)<input id="c-cheia" type="number" step="0.01" min="0"></label>
+<label id="l-vazio">Consumo Vazio (kWh)<input id="c-vazio" type="number" step="0.01" min="0"></label>
+</div></section>
+
+<section><h2>2 · Tarifa atual do cliente</h2>
+<p class="ajuda">Preços da fatura atual. Se o preço kWh já inclui a TAR, escolhe “TAR incluída” para não contar duas vezes.</p>
+<div class="grid" id="atual"></div></section>
+
+<section><h2>3 · Comercializadoras</h2>
+<p class="alerta sec" id="aviso-simuladas-2"></p>
+<p class="ajuda">As 9 com que trabalhas (Master Vantagem) vêm pré-preenchidas com <b>tabelas simuladas</b> para testar. Altera cada preço pelos valores validados: ao mudares um valor, a empresa passa a “alterada, por validar”. “Guardar tarifas” fica só neste browser; exporta JSON para reutilizar.</p>
+<div id="empresas"></div>
+<button class="acao sec" id="repor" type="button">Repor tabelas simuladas</button>
+<button class="acao sec" id="limpar" type="button">Limpar preços</button>
+<button class="acao sec" id="guardar" type="button">Guardar tarifas neste browser</button>
+<button class="acao sec" id="exportar" type="button">Exportar tarifas (JSON)</button>
+<label class="acao sec" style="display:inline-block">Importar JSON<input id="importar" type="file" accept="application/json" hidden></label>
+<button class="acao" id="calcular" type="button">Analisar e comparar</button>
+<p class="erro" id="erro"></p></section>
+
+<section id="resultado" hidden><h2>Análise</h2><div id="analise"></div>
+<h2 style="margin-top:20px">Comparação</h2><div id="ranking"></div>
+<p class="nota" id="nota"></p>
+<a id="whats" target="_blank" rel="noopener"><button class="acao" type="button">Enviar resumo por WhatsApp</button></a>
+</section>
+</main>
+<script type="module">
+import { compararEmpresas, COMERCIALIZADORAS } from "./simulador-analise.js";
+import { TABELAS_SIMULADAS, AVISO_TABELAS_SIMULADAS } from "./tabelas-simuladas.js";
+document.getElementById("aviso-simuladas").textContent=AVISO_TABELAS_SIMULADAS;
+document.getElementById("aviso-simuladas-2").textContent=AVISO_TABELAS_SIMULADAS;
+const $=id=>document.getElementById(id), eur=v=>v.toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
+let segmento="particular", ciclo="tri";
+function seg(id,fn){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ [...$(id).children].forEach(x=>x.classList.toggle("on",x===b));fn(b.dataset.v);});}
+seg("segmento",v=>segmento=v);
+seg("ciclo",v=>{ciclo=v;rotulos();});
+function rotulos(){
+ $("l-ponta").firstChild.textContent=ciclo==="simples"?"Consumo total (kWh)":ciclo==="bi"?"Consumo Fora de Vazio (kWh)":"Consumo Ponta (kWh)";
+ $("l-cheia").style.display=ciclo==="tri"?"":"none";$("l-vazio").style.display=ciclo==="simples"?"none":"";
+ document.querySelectorAll("[data-periodo]").forEach(el=>{
+  const p=el.dataset.periodo;
+  el.style.display=(p==="cheia"&&ciclo!=="tri")||(p==="vazio"&&ciclo==="simples")?"none":"";
+  if(p==="ponta")el.querySelector("span").textContent=ciclo==="simples"?"Preço kWh (€)":ciclo==="bi"?"Preço kWh Fora de Vazio (€)":"Preço kWh Ponta (€)";
+ });}
+function camposTarifa(prefixo){
+ return ["ponta","cheia","vazio"].map(p=>
+  `<label data-periodo="${p}"><span>Preço kWh ${p[0].toUpperCase()+p.slice(1)} (€)</span><input id="${prefixo}-${p}" type="number" step="0.0001" min="0" inputmode="decimal"></label>`).join("")+
+ `<label>Preço Potência<input id="${prefixo}-pot" type="number" step="0.0001" min="0"></label>
+  <label>Unidade potência<select id="${prefixo}-unpot"><option value="eur_kva_dia">€/kVA/dia</option><option value="eur_dia">€/dia</option></select></label>
+  <label>TAR<select id="${prefixo}-modotar"><option value="incluida">Incluída nos preços</option><option value="eur_kwh">€/kWh</option><option value="eur_kva_dia">€/kVA/dia</option><option value="eur_periodo">€ no período</option></select></label>
+  <label>Valor TAR<input id="${prefixo}-tar" type="number" step="0.0001" min="0"></label>
+  <label>Desconto (%)<input id="${prefixo}-desc" type="number" step="0.1" min="0" max="100"></label>
+  <label>Outros custos período (€)<input id="${prefixo}-outros" type="number" step="0.01" min="0" placeholder="IEC/CAV/taxas"></label>`;
+}
+$("atual").innerHTML=camposTarifa("atual");
+$("empresas").innerHTML=COMERCIALIZADORAS.map((nome,i)=>
+ `<details><summary>${nome} <span class="estado" id="estado-${i}">— sem preços</span></summary>
+  <label style="margin:10px 0"><input type="checkbox" id="emp${i}-ativo" checked style="width:auto"> Incluir na comparação</label>
+  <div class="grid">${camposTarifa("emp"+i)}</div></details>`).join("");
+const n=id=>{const v=$(id).value.replace(",",".");return v===""?undefined:Number(v);};
+const simuladaDe=nome=>TABELAS_SIMULADAS.find(t=>t.nome===nome);
+function lerTarifa(prefixo,nome){
+ const t={nome,ativo:prefixo==="atual"?true:$(prefixo+"-ativo").checked,
+  precos:{ponta:n(prefixo+"-ponta"),cheia:n(prefixo+"-cheia"),vazio:n(prefixo+"-vazio")},
+  precoPotencia:n(prefixo+"-pot"),unidadePotencia:$(prefixo+"-unpot").value,
+  tar:n(prefixo+"-tar"),modoTar:$(prefixo+"-modotar").value,
+  descontoPercentagem:n(prefixo+"-desc"),outrosCustosEur:n(prefixo+"-outros")};
+ const d=prefixo==="atual"?null:simuladaDe(nome);
+ t.simulada=!!d&&t.precos.ponta===d.precos.ponta&&t.precos.cheia===d.precos.cheia&&t.precos.vazio===d.precos.vazio
+  &&t.precoPotencia===d.precoPotencia&&t.unidadePotencia===d.unidadePotencia&&t.modoTar===d.modoTar
+  &&(t.descontoPercentagem??0)===(d.descontoPercentagem??0)&&(t.outrosCustosEur??0)===(d.outrosCustosEur??0);
+ return t;}
+function escreverTarifa(prefixo,t){if(!t)return;
+ const set=(id,v)=>{if(v!==undefined&&v!==null)$(id).value=v;};
+ set(prefixo+"-ponta",t.precos?.ponta);set(prefixo+"-cheia",t.precos?.cheia);set(prefixo+"-vazio",t.precos?.vazio);
+ set(prefixo+"-pot",t.precoPotencia);set(prefixo+"-unpot",t.unidadePotencia);
+ set(prefixo+"-tar",t.tar);set(prefixo+"-modotar",t.modoTar);
+ set(prefixo+"-desc",t.descontoPercentagem);set(prefixo+"-outros",t.outrosCustosEur);
+ if(prefixo!=="atual"&&t.ativo!==undefined)$(prefixo+"-ativo").checked=t.ativo;}
+const lerEmpresas=()=>COMERCIALIZADORAS.map((nome,i)=>lerTarifa("emp"+i,nome));
+function estados(){lerEmpresas().forEach((e,i)=>{
+ const tem=e.precos.ponta!==undefined&&e.precoPotencia!==undefined;
+ const el=$("estado-"+i);
+ el.textContent=!e.ativo?"— excluída":!tem?"— sem preços":e.simulada?"— ⚠️ TABELA SIMULADA":"— alterada, por validar";
+ el.className="estado"+(e.simulada&&e.ativo?" sim":"");});}
+function reporSimuladas(){TABELAS_SIMULADAS.forEach(t=>{const i=COMERCIALIZADORAS.indexOf(t.nome);if(i>=0)escreverTarifa("emp"+i,t);});estados();}
+$("repor").onclick=()=>{reporSimuladas();alert("Tabelas simuladas repostas. ⚠️ Preços de exemplo, não reais.");};
+$("limpar").onclick=()=>{COMERCIALIZADORAS.forEach((_,i)=>["ponta","cheia","vazio","pot","tar","desc","outros"].forEach(c=>$("emp"+i+"-"+c).value=""));estados();};
+document.addEventListener("input",estados);
+$("guardar").onclick=()=>{const lista=lerEmpresas();localStorage.setItem("ho-energia-tarifas",JSON.stringify(lista));estados();
+ const sim=lista.filter(e=>e.simulada).length;
+ alert("Tarifas guardadas neste browser."+(sim?` ⚠️ ${sim} ainda são tabelas SIMULADAS (exemplo, não reais).`:""));};
+$("exportar").onclick=()=>{const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(lerEmpresas(),null,2)],{type:"application/json"}));
+ a.download="tarifas-ho-energia.json";a.click();};
+$("importar").onchange=async e=>{const lista=JSON.parse(await e.target.files[0].text());
+ lista.forEach(t=>{const i=COMERCIALIZADORAS.indexOf(t.nome);if(i>=0)escreverTarifa("emp"+i,t);});estados();};
+reporSimuladas();
+try{JSON.parse(localStorage.getItem("ho-energia-tarifas")||"[]")
+ .forEach(t=>{const i=COMERCIALIZADORAS.indexOf(t.nome);
+  if(i>=0&&t.precos?.ponta!==undefined&&t.precoPotencia!==undefined)escreverTarifa("emp"+i,t);});}catch{}
+rotulos();estados();
+$("calcular").onclick=()=>{
+ $("erro").style.display="none";
+ try{
+  const cliente={segmento,ciclo,potenciaKva:n("potencia"),dias:n("dias"),ivaPercentagem:n("iva"),
+   consumos:{ponta:n("c-ponta")??0,cheia:n("c-cheia")??0,vazio:n("c-vazio")??0}};
+  if(cliente.potenciaKva===undefined||cliente.dias===undefined)throw new Error("Preenche potência (kVA) e dias do período.");
+  const r=compararEmpresas(cliente,lerTarifa("atual","Atual"),lerEmpresas());
+  const a=r.analise, dist=Object.entries(a.distribuicao)
+   .map(([p,d])=>`${p}: ${d.kwh} kWh (${d.percentagem}%)`).join(" · ");
+  $("analise").innerHTML=`<div class="cards">
+   <div class="kpi">Consumo<b>${a.totalKwh} kWh</b>${a.kwhPorDia} kWh/dia</div>
+   <div class="kpi">Atual no período<b>${eur(r.atual.totalPeriodoEur)}</b>${eur(r.atual.mensalEquivalenteEur)}/mês equiv.</div>
+   <div class="kpi">Custo médio efetivo<b>${r.atual.precoMedioEfetivoEurKwh??"—"} €/kWh</b>com IVA e fixos</div>
+   <div class="kpi">Energia / Potência / TAR<b>${eur(r.atual.energiaEur)} / ${eur(r.atual.potenciaEur)} / ${eur(r.atual.tarEur)}</b>sem IVA</div></div>
+   <p><b>Repartição:</b> ${dist}</p>
+   ${a.reparticaoCustoAtual?`<p><b>Custo sem IVA:</b> energia ${a.reparticaoCustoAtual.energiaPct}% · potência ${a.reparticaoCustoAtual.potenciaPct}% · TAR ${a.reparticaoCustoAtual.tarPct}% · outros ${a.reparticaoCustoAtual.outrosPct}%</p>`:""}
+   <ul class="obs">${[...a.observacoes,...a.avisos].map(o=>`<li>${o}</li>`).join("")}</ul>`;
+  $("ranking").innerHTML=r.ranking.length?`<table><tr><th># Empresa</th><th>Período</th><th>Mês equiv.</th><th>Ano</th><th>Diferença/ano</th></tr>
+   ${r.ranking.map(x=>`<tr class="${x.posicao===1?"melhor":""}"><td>${x.posicao}. ${x.nome}${x.simulada?' <span class="sim">⚠️ simulada</span>':""}${x.posicao===1?" ★":""}</td>
+   <td>${eur(x.totalPeriodoEur)}</td><td>${eur(x.mensalEquivalenteEur)}</td><td>${eur(x.anualEur)}</td>
+   <td class="${x.poupanca?"pos":"neg"}">${x.poupanca?"−":"+"}${eur(Math.abs(x.diferencaAnualEur))} (${Math.abs(x.diferencaPercentagem??0)}%)</td></tr>`).join("")}</table>`
+   :"<p>Ainda sem empresas com preços completos para este ciclo.</p>";
+  if(r.incompletas.length)$("ranking").innerHTML+=
+   `<p class="nota">Fora do ranking por falta de preços: ${r.incompletas.map(i=>i.nome).join(", ")}.</p>`;
+  $("nota").textContent=r.nota;
+  const m=r.melhor, prefixo=r.tabelasSimuladas?"⚠️ SIMULAÇÃO COM TABELAS SIMULADAS — preços de exemplo, não apresentar ao cliente. ":"", resumo=prefixo+(m?
+   `HO Energia — análise Uni-Fatura: consumo ${a.totalKwh} kWh/${a.dias} dias, atual ${eur(r.atual.totalPeriodoEur)}. Melhor comparação: ${m.nome} ${eur(m.totalPeriodoEur)} no período (${eur(m.mensalEquivalenteEur)}/mês equiv.), diferença estimada ${eur(m.diferencaAnualEur)}/ano. Estimativa a confirmar na fatura/condições.`
+   :`HO Energia — análise Uni-Fatura: consumo ${a.totalKwh} kWh/${a.dias} dias, atual ${eur(r.atual.totalPeriodoEur)}.`);
+  $("whats").href="https://wa.me/351911168607?text="+encodeURIComponent(resumo);
+  $("resultado").hidden=false;$("resultado").scrollIntoView({behavior:"smooth"});
+ }catch(err){$("erro").textContent=err.message;$("erro").style.display="block";}
+};
+</script></body></html>

@@ -1,0 +1,12 @@
+OK health v17
+OK registo aprovado automatico
+OK token so por email, nao na resposta
+OK hash token != token claro
+OK historico sistema
+OK duplicado sem novo token
+OK 2a obra aprovado sem novo token
+OK pendente antigo aprovado+token
+OK suspenso nao reativado
+OK flag false manual
+
+10 OK, 0 falhas

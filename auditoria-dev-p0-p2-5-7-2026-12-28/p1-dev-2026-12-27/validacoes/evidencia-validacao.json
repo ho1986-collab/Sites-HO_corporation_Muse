@@ -1,0 +1,504 @@
+{
+  "gerado": "2026-12-27T21:22:20.032Z",
+  "ambito": "validação local sem rede; sem abrir PayPal; sem criar links Dropbox",
+  "fontes": [
+    "catalogo-fonte-verdade.json",
+    "catalogo-entregas.json"
+  ],
+  "contagens": {
+    "variantes_fonte": 34,
+    "variantes_entregas": 34,
+    "esperado": 34,
+    "sku_unicos": 34,
+    "paypal_ids_unicos": 34,
+    "paypal_formato_ok": 34,
+    "caminhos_entrega_fonte": 34,
+    "caminhos_entrega_unicos": 34,
+    "precos_comparados_entre_fontes": 34,
+    "precos_coerentes_entre_fontes": 34,
+    "por_lingua": {
+      "PT": 11,
+      "DE": 5,
+      "ES": 4,
+      "FR": 4,
+      "IT": 4,
+      "EN": 5,
+      "TODAS": 1
+    },
+    "por_tipo": {
+      "História infantil": 5,
+      "Livro de colorir": 22,
+      "Pack digital": 7
+    },
+    "packs": 7,
+    "individuais": 27,
+    "links_partilha": {
+      "com_link": 5,
+      "publicos": 3,
+      "privados_no_one": 2,
+      "sem_link": 29,
+      "utilizaveis_publicos": 3,
+      "conhecidos_nao_publicos": 2,
+      "em_falta_ou_nao_publicos": 31
+    }
+  },
+  "erros": [],
+  "avisos": [
+    {
+      "codigo": "AMBIGUIDADE_ENTREGA",
+      "sku": "HISTORIAS-DE-JUBATUS-1-PT",
+      "detalhe": "nota assinala ficheiro de entrega ambíguo — Hugo confirmar final"
+    },
+    {
+      "codigo": "ESPACO_DUPLO_NOME",
+      "sku": "HISTORIAS-DE-JUBATUS-2-PT",
+      "detalhe": "espaço duplo no nome: 2ª  História de Jubatus e Chita Branca.pdf"
+    },
+    {
+      "codigo": "DUPLA_EXTENSAO",
+      "sku": "ANIMAIS-SELVAGENS-EN",
+      "detalhe": "nome com dupla extensão: Animais selvagens ENG.pdf.pdf"
+    },
+    {
+      "codigo": "ESPACO_ANTES_EXTENSAO",
+      "sku": "ANIMAIS-AQUATICOS-1-EDICAO-PT",
+      "detalhe": "espaço antes da extensão: 1ª Edição Animais Aquáticos PT .pdf"
+    },
+    {
+      "codigo": "DUPLICADO_CONHECIDO",
+      "sku": "ANIMAIS-AQUATICOS-1-EDICAO-PT",
+      "detalhe": "nota assinala duplicado conhecido no Dropbox"
+    },
+    {
+      "codigo": "ESPACO_ANTES_EXTENSAO",
+      "sku": "ANIMAIS-AQUATICOS-1-EDICAO-EN",
+      "detalhe": "espaço antes da extensão: 1ª Edição Animais Aquáticos ENG .pdf"
+    },
+    {
+      "codigo": "PACK_PRECO_ARREDONDAMENTO",
+      "sku": "PACK-TODOS-OS-LIVROS-DE-COLORIR-TODAS-AS-LINGUAS-COLECAO-2025-TODAS",
+      "detalhe": "21 ficheiros × 6,35 € = 133.35 €, preço 133.34 € (dif. -0.01 €)"
+    },
+    {
+      "codigo": "LINGUA_FORMATO_ENTRE_FONTES",
+      "sku": "PACK-TODOS-OS-LIVROS-DE-COLORIR-TODAS-AS-LINGUAS-COLECAO-2025-TODAS",
+      "detalhe": "língua igual mas grafia difere entre fontes (\"todas\" vs \"TODAS\")"
+    },
+    {
+      "codigo": "NOTA_LINKS_DESATUALIZADA",
+      "sku": null,
+      "detalhe": "faltas_e_duvidas diz links Anyone por criar exceto 1, mas há 3 públicos contados — nota desatualizada"
+    }
+  ],
+  "variantes": [
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-1-PT",
+      "produto": "Histórias de Jubatus — 1ª",
+      "tipo": "História infantil",
+      "lingua": "PT",
+      "preco_total_eur": 4.49,
+      "paypal_id_mascarado": "…2MJG",
+      "ficheiro_entrega": "1ª História de Jubatus PT.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-1-DE",
+      "produto": "Histórias de Jubatus — 1ª",
+      "tipo": "História infantil",
+      "lingua": "DE",
+      "preco_total_eur": 4.49,
+      "paypal_id_mascarado": "…THNU",
+      "ficheiro_entrega": "1ª História do Jubatus GER.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-2-PT",
+      "produto": "Histórias de Jubatus — 2ª",
+      "tipo": "História infantil",
+      "lingua": "PT",
+      "preco_total_eur": 4.49,
+      "paypal_id_mascarado": "…6EEJ",
+      "ficheiro_entrega": "2ª  História de Jubatus e Chita Branca.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "publico"
+    },
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-3-PT",
+      "produto": "Histórias de Jubatus — 3ª",
+      "tipo": "História infantil",
+      "lingua": "PT",
+      "preco_total_eur": 4.49,
+      "paypal_id_mascarado": "…MM2Y",
+      "ficheiro_entrega": "Terceira História de Jubatus.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HISTORIAS-DE-JUBATUS-4-PT",
+      "produto": "Histórias de Jubatus — 4ª",
+      "tipo": "História infantil",
+      "lingua": "PT",
+      "preco_total_eur": 10.6,
+      "paypal_id_mascarado": "…7CB8",
+      "ficheiro_entrega": "4ª História de Jubatus.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-PT",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…VELC",
+      "ficheiro_entrega": "Animais Selvagens PT.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-DE",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "DE",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…VSAN",
+      "ficheiro_entrega": "Animais selvagens GER.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-ES",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "ES",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…GXTA",
+      "ficheiro_entrega": "Animais Selvagens ES.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-FR",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "FR",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…C4VW",
+      "ficheiro_entrega": "Animais selvagens FR.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-IT",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "IT",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…QRE2",
+      "ficheiro_entrega": "Animais selvagens IT.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-SELVAGENS-EN",
+      "produto": "Animais Selvagens",
+      "tipo": "Livro de colorir",
+      "lingua": "EN",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…24UC",
+      "ficheiro_entrega": "Animais selvagens ENG.pdf.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-AQUATICOS-1-EDICAO-PT",
+      "produto": "Animais Aquáticos — 1ª edição",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…C9HW",
+      "ficheiro_entrega": "1ª Edição Animais Aquáticos PT .pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-AQUATICOS-1-EDICAO-EN",
+      "produto": "Animais Aquáticos — 1ª edição",
+      "tipo": "Livro de colorir",
+      "lingua": "EN",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…2MTS",
+      "ficheiro_entrega": "1ª Edição Animais Aquáticos ENG .pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "ANIMAIS-AQUATICOS-2-EDICAO-PT",
+      "produto": "Animais Aquáticos — 2ª edição",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…GZAE",
+      "ficheiro_entrega": "2ª Edição Animais Aquáticos PT.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "A-MINHA-QUINTA-PT",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…8ELG",
+      "ficheiro_entrega": "Livro Quinta PT.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "publico"
+    },
+    {
+      "sku": "A-MINHA-QUINTA-DE",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "DE",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…SBR8",
+      "ficheiro_entrega": "Livro Quinta GER.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "A-MINHA-QUINTA-ES",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "ES",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…MBSL",
+      "ficheiro_entrega": "Livro Quinta ES.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "A-MINHA-QUINTA-FR",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "FR",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…G4ES",
+      "ficheiro_entrega": "Livro Quinta FR.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "A-MINHA-QUINTA-IT",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "IT",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…MX6W",
+      "ficheiro_entrega": "Livro Quinta IT.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "A-MINHA-QUINTA-EN",
+      "produto": "A Minha Quinta",
+      "tipo": "Livro de colorir",
+      "lingua": "EN",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…YMK4",
+      "ficheiro_entrega": "Livro Quinta ENG.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HALLOWEEN-PT",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…6TYG",
+      "ficheiro_entrega": "Livro halloween PT.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HALLOWEEN-DE",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "DE",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…2Z7U",
+      "ficheiro_entrega": "Livro halloween GER.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HALLOWEEN-ES",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "ES",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…9JFS",
+      "ficheiro_entrega": "Livro halloween ES.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HALLOWEEN-FR",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "FR",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…7842",
+      "ficheiro_entrega": "Livro halloween FR.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HALLOWEEN-IT",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "IT",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…38SG",
+      "ficheiro_entrega": "Livro halloween IT.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "HALLOWEEN-EN",
+      "produto": "Halloween",
+      "tipo": "Livro de colorir",
+      "lingua": "EN",
+      "preco_total_eur": 6.35,
+      "paypal_id_mascarado": "…27VN",
+      "ficheiro_entrega": "Livro halloween ENG.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "OS-MEUS-CARROS-PT",
+      "produto": "Os Meus Carros",
+      "tipo": "Livro de colorir",
+      "lingua": "PT",
+      "preco_total_eur": 10,
+      "paypal_id_mascarado": "…SQSA",
+      "ficheiro_entrega": "A5 Livro colorir carro - Final.pdf",
+      "n_caminhos": 1,
+      "n_conteudo_pack": null,
+      "link_partilha": "publico"
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-PORTUGUES-PT",
+      "produto": "Pack Livros de Colorir — Português",
+      "tipo": "Pack digital",
+      "lingua": "PT",
+      "preco_total_eur": 31.75,
+      "paypal_id_mascarado": "…ZYDG",
+      "ficheiro_entrega": "Pack - Livros de Colorir PT.zip",
+      "n_caminhos": 1,
+      "n_conteudo_pack": 5,
+      "link_partilha": "no_one"
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-ALEMAO-DE",
+      "produto": "Pack Livros de Colorir — Alemão",
+      "tipo": "Pack digital",
+      "lingua": "DE",
+      "preco_total_eur": 19.05,
+      "paypal_id_mascarado": "…64JE",
+      "ficheiro_entrega": "Pack - Livros de Colorir GER.zip",
+      "n_caminhos": 1,
+      "n_conteudo_pack": 3,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-ESPANHOL-ES",
+      "produto": "Pack Livros de Colorir — Espanhol",
+      "tipo": "Pack digital",
+      "lingua": "ES",
+      "preco_total_eur": 19.05,
+      "paypal_id_mascarado": "…U938",
+      "ficheiro_entrega": "Pack - Livros de Colorir ES.zip",
+      "n_caminhos": 1,
+      "n_conteudo_pack": 3,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-FRANCES-FR",
+      "produto": "Pack Livros de Colorir — Francês",
+      "tipo": "Pack digital",
+      "lingua": "FR",
+      "preco_total_eur": 19.05,
+      "paypal_id_mascarado": "…ZXZ8",
+      "ficheiro_entrega": "Pack - Livros de Colorir FR.zip",
+      "n_caminhos": 1,
+      "n_conteudo_pack": 3,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-ITALIANO-IT",
+      "produto": "Pack Livros de Colorir — Italiano",
+      "tipo": "Pack digital",
+      "lingua": "IT",
+      "preco_total_eur": 19.05,
+      "paypal_id_mascarado": "…MT3L",
+      "ficheiro_entrega": "Pack - Livros de Colorir IT.zip",
+      "n_caminhos": 1,
+      "n_conteudo_pack": 3,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "PACK-LIVROS-DE-COLORIR-INGLES-EN",
+      "produto": "Pack Livros de Colorir — Inglês",
+      "tipo": "Pack digital",
+      "lingua": "EN",
+      "preco_total_eur": 25.4,
+      "paypal_id_mascarado": "…XLPY",
+      "ficheiro_entrega": "Pack - Livros de Colorir ENG.zip",
+      "n_caminhos": 1,
+      "n_conteudo_pack": 4,
+      "link_partilha": "sem_link"
+    },
+    {
+      "sku": "PACK-TODOS-OS-LIVROS-DE-COLORIR-TODAS-AS-LINGUAS-COLECAO-2025-TODAS",
+      "produto": "Pack Todos os Livros de Colorir (todas as línguas) — Coleção 2025",
+      "tipo": "Pack digital",
+      "lingua": "TODAS",
+      "preco_total_eur": 133.34,
+      "paypal_id_mascarado": "…X79Q",
+      "ficheiro_entrega": "Pack - Todos os Livros de Colorir.zip",
+      "n_caminhos": 1,
+      "n_conteudo_pack": 21,
+      "link_partilha": "no_one"
+    }
+  ],
+  "veredicto": "SEM_ERROS"
+}

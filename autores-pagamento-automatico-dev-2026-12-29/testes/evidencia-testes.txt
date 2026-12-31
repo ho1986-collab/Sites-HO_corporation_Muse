@@ -1,0 +1,85 @@
+Testes pagamento automatico v19 — 2026-12-29
+
+OK periodos validos
+OK aliases periodo
+OK diario +1d
+OK quinzenal +15d
+OK mensal 31jan->28fev
+OK trimestral +3m
+OK anual +1a
+OK validacao pagamento
+OK candidatura sem periodo recusada
+OK candidatura sem paypal recusada
+OK candidatura completa valida
+OK health v19
+OK registo quinzenal + paypal guardados
+OK email token explica pagamento automatico
+OK re-registo nao desvia paypal/periodo
+OK painel: pagamento automatico 5 periodos
+OK painel: mudar so email mantem data
+OK painel: mudar periodo + pausar
+OK motor desligado nao chama PayPal
+OK payout criado 10,30 para email autor
+OK comissoes do periodo pagas, futura fica pendente
+OK agenda avanca 1 mes e ultimo pagamento registado
+OK abaixo minimo acumula sem payout
+OK sem snapshot IVA bloqueia sem avancar
+OK UNCLAIMED reserva sem duplicar
+OK FAILED anula e liberta comissao
+OK erro envio reserva e agenda retry
+OK retry usa mesmo lote/referencia e paga
+OK formulario periodo + paypal + confirmacao
+
+29 OK, 0 falhas
+
+Regressao tipos/IVA v18->v19
+OK particular: autor 4,79 sem IVA
+OK particular: DIVINDADE retem IVA 0,36
+OK particular: transferir 4,79
+OK eni: 80/20 sem IVA mantem-se
+OK eni: autor recebe com IVA e entrega-o
+OK eni: transferir 5,15 (4,79+0,36)
+OK eni: soma fecha 6,35
+OK empresa: 80/20 sem IVA mantem-se
+OK empresa: autor recebe com IVA e entrega-o
+OK empresa: transferir 5,15 (4,79+0,36)
+OK empresa: soma fecha 6,35
+OK sem tipo: sem responsabilidade/transferencia assumida
+OK sem taxa IVA: por_definir_iva
+OK aliases tipo
+OK NIF PT checksum
+OK sem tipo_autor recusado
+OK particular sem NIF aceite
+OK sem confirmacao tipo recusado
+OK ENI sem nome fiscal recusado
+OK ENI sem NIF recusado
+OK empresa NIF invalido recusado
+OK empresa valida com dados fiscais
+OK resumo: transferir total 9,94
+OK resumo: IVA autor 0,36 / IVA DIVINDADE 0,36
+OK health v19
+OK registo ENI aprovado automatico com tipo
+OK email token explica IVA do ENI
+OK re-registo nao muda tipo sem autenticacao
+OK antigo sem tipo: preenche particular + aprova
+OK painel autor: tipo fiscal + valor a transferir
+OK painel: mudar particular->empresa
+OK lote empresa: transfere 5,15 com IVA
+OK lote sem snapshot IVA bloqueado
+OK formulario: 3 tipos + nome fiscal/NIF + confirmacao
+
+34 OK, 0 falhas
+
+Regressao aprovacao automatica v17->v19
+OK health v19
+OK registo aprovado automatico
+OK token so por email, nao na resposta
+OK hash token != token claro
+OK historico sistema
+OK duplicado sem novo token
+OK 2a obra aprovado sem novo token
+OK pendente antigo aprovado+token
+OK suspenso nao reativado
+OK flag false manual
+
+10 OK, 0 falhas

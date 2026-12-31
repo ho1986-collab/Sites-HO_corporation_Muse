@@ -1,0 +1,113 @@
+:root{--preto:#111110;--laranja:#e85d04;--laranja-escuro:#c24e02;--branco:#fff;--cinza:#f4f4f2;--cinza-texto:#4a4a47;--linha:#e3e1dc;--raio:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--preto);background:var(--branco);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--laranja-escuro)}a:focus-visible,summary:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topo{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--linha);z-index:10}
+.topo-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;max-width:1120px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--preto);font-weight:700;letter-spacing:.02em}
+.marca img{width:52px;height:52px;object-fit:contain}
+nav.principal{display:flex;align-items:center;gap:20px;font-size:.95rem}
+nav.principal>a{color:var(--preto);text-decoration:none;font-weight:600}
+details.empresas{position:relative}
+details.empresas summary{cursor:pointer;list-style:none;font-weight:700;background:var(--preto);color:#fff;padding:10px 18px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+details.empresas summary::-webkit-details-marker{display:none}
+.empresas-lista{position:absolute;right:0;top:calc(100% + 10px);background:#fff;border:1px solid var(--linha);border-radius:var(--raio);box-shadow:0 18px 40px rgba(0,0,0,.14);min-width:300px;padding:8px}
+.empresas-lista a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--preto)}
+.empresas-lista a:hover{background:var(--cinza)}
+.empresas-lista strong{display:block}.empresas-lista span{color:var(--cinza-texto);font-size:.9rem}
+.empresas-areas{border-top:1px solid var(--linha);margin:6px 0 0;padding:10px 14px 6px;font-size:.9rem;color:var(--cinza-texto)}
+.hero{background:var(--preto);color:#fff;padding:72px 0 64px}
+.hero .eyebrow{color:#ffb27a}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;margin:.2em 0 .4em;letter-spacing:-.02em}
+.hero p{color:#e8e6e1;font-size:1.12rem;max-width:36em}
+.hero-logo{background:#fff;border-radius:20px;padding:28px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700;color:var(--laranja-escuro);margin:0}
+.botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn-laranja{background:var(--laranja-escuro);color:#fff}.btn-laranja:hover{background:#9c3f02}
+.btn-claro{border:1.5px solid #fff;color:#fff}.btn-escuro{border:1.5px solid var(--preto);color:var(--preto)}
+section.bloco{padding:64px 0}
+section.cinza{background:var(--cinza)}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.15;letter-spacing:-.015em;margin:.25em 0 .6em}
+.lead{font-size:1.1rem;color:var(--cinza-texto);max-width:44em}
+.grelha{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:28px}
+.cartao h3{margin:.4em 0 .4em;font-size:1.25rem}
+.cartao p{color:var(--cinza-texto)}
+.cartao .logo{height:110px;width:auto;object-fit:contain;margin:0 auto 8px}
+.empresa{display:flex;flex-direction:column}
+.empresa .ligacoes{margin-top:auto;padding-top:14px;display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
+.hierarquia{background:var(--preto);color:#fff;border-radius:var(--raio);padding:28px;margin-bottom:20px;text-align:center}
+.hierarquia strong{font-size:1.3rem}.hierarquia p{color:#d8d5cf;margin:.3em 0 0}
+.valor{border-top:3px solid var(--laranja)}
+.nota{font-size:.95rem;color:var(--cinza-texto);border-left:3px solid var(--laranja);padding-left:14px;margin-top:24px}
+footer{background:var(--preto);color:#d8d5cf;padding:40px 0}
+footer a{color:#ffb27a}
+@media(max-width:820px){.hero-grid,.g3,.g2{grid-template-columns:1fr}nav.principal>a{display:none}.hero{padding:48px 0}.empresas-lista{min-width:min(300px,86vw)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Logótipos originais nos espaços onde iriam fotografias — ficheiros intactos, sem corte */
+.com-logo{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.logo-painel{margin:0;background:#fff;border:1px solid var(--linha);border-radius:20px;padding:24px}
+.logo-painel img{width:100%;max-height:380px;object-fit:contain;margin:0 auto}
+.logo-painel.pequeno img{max-height:240px}
+.hierarquia .logo-grupo{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:16px;padding:10px;margin:0 auto 14px}
+.logo-faixa{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 28px}
+.logo-faixa.tres{grid-template-columns:repeat(3,1fr);max-width:820px}
+.logo-faixa img,.logo-faixa a{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:14px;width:100%;height:170px;object-fit:contain}
+.logo-faixa a{display:block}
+.logo-faixa a img{border:0;padding:0;height:100%}
+@media(max-width:820px){.com-logo{grid-template-columns:1fr}.logo-faixa,.logo-faixa.tres{grid-template-columns:repeat(2,1fr)}.logo-faixa img,.logo-faixa a{height:140px}}
+
+.visao-logo{max-width:340px;margin:0 0 24px}
+
+/* ===== Cabeçalho institucional (dev, auditoria 2026-12-29) =====
+   Identidade: azul-escuro, preto, branco e laranja.
+   Logótipo original à esquerda (clicável), navegação horizontal,
+   menu Empresas com dropdown, O Grupo, Os nossos valores e
+   botão Contacto destacado em laranja. */
+:root{--azul-escuro:#071a33;--azul:#0b2a52}
+.saltar{position:absolute;left:-9999px;top:0;background:var(--laranja-escuro);color:#fff;padding:12px 18px;z-index:30;font-weight:700;border-radius:0 0 10px 0}
+.saltar:focus{left:0}
+.topo{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,var(--azul-escuro) 0%,#0a0a0a 78%);border-bottom:3px solid var(--laranja);box-shadow:0 8px 24px rgba(7,26,51,.22)}
+.topo-in{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1180px;margin:0 auto;padding:12px 20px}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;flex:0 0 auto}
+.marca-logo{background:#fff;border-radius:14px;padding:5px;line-height:0;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.marca-logo img{width:52px;height:52px;object-fit:contain}
+.marca-texto{display:flex;flex-direction:column;line-height:1.15}
+.marca-texto strong{font-size:1.08rem;letter-spacing:.01em}
+.marca-texto small{color:#ffb27a;text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;font-weight:700;margin-top:3px}
+nav.principal{display:flex;align-items:center;gap:8px;font-size:.96rem;margin-left:auto}
+nav.principal .nav-link,nav.principal details.empresas summary{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;border-radius:999px;white-space:nowrap}
+nav.principal .nav-link:hover,nav.principal details.empresas summary:hover{background:rgba(255,255,255,.10);text-decoration:underline;text-decoration-color:var(--laranja);text-decoration-thickness:3px;text-underline-offset:6px}
+nav.principal details.empresas{position:relative}
+nav.principal details.empresas summary{cursor:pointer;list-style:none;background:transparent}
+nav.principal details.empresas summary::-webkit-details-marker{display:none}
+nav.principal details.empresas summary::after{content:"▾";margin-left:8px;color:#ffb27a;font-size:.85em;transition:transform .18s ease}
+nav.principal details.empresas[open] summary{background:rgba(255,255,255,.12)}
+nav.principal details.empresas[open] summary::after{transform:rotate(180deg)}
+nav.principal .nav-contacto{background:var(--laranja-escuro);color:#fff;text-decoration:none;font-weight:800;min-height:44px;display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;margin-left:8px;box-shadow:0 6px 16px rgba(194,78,2,.38);white-space:nowrap}
+nav.principal .nav-contacto:hover{background:#9c3f02}
+.topo a:focus-visible,.topo summary:focus-visible{outline:3px solid #ffb27a;outline-offset:3px}
+.empresas-lista{top:calc(100% + 14px);border-top:3px solid var(--laranja);min-width:320px}
+section.bloco{scroll-margin-top:104px}
+/* Telemóveis e tablets estreitos: marca em cima, navegação horizontal
+   completa e tocável por baixo (nada fica escondido), dropdown a
+   toda a largura útil. */
+@media(max-width:860px){
+  .topo-in{flex-wrap:wrap;gap:10px 16px;padding:10px 16px 12px}
+  .marca-logo img{width:44px;height:44px}
+  .marca-texto strong{font-size:1rem}
+  nav.principal{order:3;width:100%;margin-left:0;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  nav.principal::-webkit-scrollbar{display:none}
+  nav.principal .nav-link,nav.principal details.empresas summary{display:inline-flex;padding:10px 12px;font-size:.94rem}
+  nav.principal .nav-contacto{margin-left:auto;padding:11px 18px}
+  nav.principal details.empresas{position:static}
+  .empresas-lista{left:12px;right:12px;top:calc(100% + 8px);min-width:0;max-height:70vh;overflow:auto}
+  section.bloco{scroll-margin-top:132px}
+}
+@media(prefers-reduced-motion:reduce){nav.principal details.empresas summary::after{transition:none}}

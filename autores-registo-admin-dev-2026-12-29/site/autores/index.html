@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autores | DIVINDADE</title>
+<meta name="description" content="Registe-se como autor DIVINDADE: livros infantis de colorir e histórias. Particular, ENI ou empresa, com o IVA tratado conforme o tipo de autor e pagamento automático no período escolhido.">
+<meta property="og:image" content="https://ho1986-collab.github.io/Sites-HO_corporation_Muse/assets/logotipos/novo%20divindade.png">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="divindade">
+<header>
+<nav class="topo" aria-label="Navegação DIVINDADE"><div class="topo-links"><a href="../sites/divindade/">Início</a><a href="../loja-divindade/">Loja</a><a href="../loja-divindade/gratis/">Amostra</a><a href="../blog-jubatus/">Blog</a><a href="./" aria-current="page">Autores</a></div></nav>
+<img src="../assets/logotipos/novo%20divindade.png" alt="DIVINDADE">
+<p class="eyebrow">DIVINDADE</p>
+<h1>Quer publicar connosco?</h1>
+<p>Registe-se como autor DIVINDADE. A aprovação da conta é automática no registo; a publicação de cada livro continua a exigir contrato e verificação da obra. O registo não cede direitos.</p>
+</header>
+<main>
+<section class="card">
+<h2>Como funciona</h2>
+<ol>
+<li>Envie o registo abaixo, indicando o seu <strong>tipo de autor</strong>: particular, ENI ou empresa. É esse tipo que define quem entrega o IVA e como o dashboard calcula o valor a receber.</li>
+<li>Recebe por email o acesso ao painel do autor.</li>
+<li>Comissão: 80% autor / 20% DIVINDADE sobre o preço <strong>sem IVA</strong>, nos três tipos.</li>
+<li><strong>Particular:</strong> a DIVINDADE retém o IVA da venda e entrega-o ao Estado; recebe 80% sem IVA.</li>
+<li><strong>ENI ou empresa:</strong> recebe a sua parte <strong>com o IVA da venda incluído</strong> e é o autor quem entrega esse IVA ao Estado; a DIVINDADE fica com a comissão.</li>
+<li><strong>Pagamento automático:</strong> escolha o período — diário, quinzenal (15 dias), mensal, trimestral ou anual — e indique o <strong>email da conta PayPal</strong> que deve receber. Não precisa de ligar a conta nem dar a senha do PayPal. Pode mudar o período/email ou pausar depois, no painel do autor.</li>
+</ol>
+<p>Não envie o livro completo nesta fase. Nunca ceda direitos sem contrato escrito.</p>
+</section>
+<section class="card">
+<h2>Registo de Autor</h2>
+<form id="registo-autor" novalidate>
+<label>Nome completo *<input name="nome" required maxlength="120" autocomplete="name"></label>
+<label>Email *<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label>País<input name="pais" maxlength="80" autocomplete="country-name"></label>
+<label>Tipo de autor *<select name="tipo_autor" id="tipo_autor" required>
+<option value="">Escolha…</option>
+<option value="particular">Particular — a DIVINDADE retém e entrega o IVA</option>
+<option value="eni">ENI (empresário em nome individual) — recebo com IVA e entrego o IVA</option>
+<option value="empresa">Empresa — recebo com IVA e entrego o IVA</option>
+</select></label>
+<p id="explicacao-iva" role="status"></p>
+<div id="dados-fiscais" hidden>
+<label>Nome fiscal *<input name="nome_fiscal" id="nome_fiscal" maxlength="160" autocomplete="organization"></label>
+<label>NIF *<input name="nif" id="nif" maxlength="20" inputmode="numeric" autocomplete="off"></label>
+</div>
+<label><input type="checkbox" name="confirmacao_tipo_autor" required> Confirmo que o tipo de autor indicado corresponde à minha situação fiscal. *</label>
+<label>Período de pagamento automático *<select name="periodo_pagamento" id="periodo_pagamento" required>
+<option value="">Escolha…</option>
+<option value="diario">Diário</option>
+<option value="quinzenal">Quinzenal (15 dias)</option>
+<option value="mensal">Mensal</option>
+<option value="trimestral">Trimestral</option>
+<option value="anual">Anual</option>
+</select></label>
+<label>Email PayPal para receber as comissões *<input name="paypal_email" id="paypal_email" type="email" required maxlength="254" autocomplete="email" placeholder="email da sua conta PayPal"></label>
+<p>É para este email que o pagamento automático é enviado no fim de cada período escolhido. Se ainda não tiver conta PayPal com este email, crie/confirme a conta para poder reclamar o pagamento. Nunca lhe pedimos a senha do PayPal.</p>
+<label><input type="checkbox" name="confirmacao_paypal" required> Confirmo que este email PayPal é meu e deve receber as minhas comissões. *</label>
+<label>Título da obra *<input name="titulo_obra" required maxlength="200"></label>
+<label>Tipo de obra<select name="tipo"><option value="">Escolha…</option><option>Livro de colorir</option><option>História infantil</option><option>Ilustração</option><option>Outro</option></select></label>
+<label>Língua da obra<input name="lingua" maxlength="40" placeholder="Ex.: Português"></label>
+<label>Sinopse / ideia<textarea name="sinopse" rows="4" maxlength="2000" placeholder="Idade-alvo, línguas e estado da obra (ideia, rascunho ou concluída)."></textarea></label>
+<label>Sobre si (opcional)<textarea name="bio" rows="3" maxlength="1000"></textarea></label>
+<p hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+<label><input type="checkbox" name="consentimento" required> Aceito ser contactado sobre este Registo de Autor e li a <a href="../privacidade/">política de privacidade</a>. *</label>
+<p><button type="submit" id="enviar">Registar como autor</button></p>
+<div id="confirmacao" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<p id="estado" role="status" aria-live="polite" tabindex="-1"></p>
+<p>Se o registo falhar, fale connosco no <a href="https://wa.me/351911168607?text=Ol%C3%A1%2C%20quero%20registar-me%20como%20autor%20DIVINDADE.">WhatsApp +351 911 168 607</a>.</p>
+</form>
+</section>
+<p><a href="../loja-divindade/">Ver a loja DIVINDADE</a> · <a href="../">← Início</a></p>
+</main>
+<footer>© Grupo HO Corporation · <a href="../contactos/">Contactos</a> · WhatsApp +351 911 168 607 · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de venda</a></footer>
+<script defer src="../assets/analytics.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('registo-autor');
+  var estado = document.getElementById('estado');
+  var botao = document.getElementById('enviar');
+  var tipoAutor = document.getElementById('tipo_autor');
+  var dadosFiscais = document.getElementById('dados-fiscais');
+  var explicacao = document.getElementById('explicacao-iva');
+  function atualizarTipo() {
+    var v = tipoAutor.value;
+    var precisaFiscal = v === 'eni' || v === 'empresa';
+    dadosFiscais.hidden = !precisaFiscal;
+    document.getElementById('nome_fiscal').required = precisaFiscal;
+    document.getElementById('nif').required = precisaFiscal;
+    explicacao.textContent = v === 'particular'
+      ? 'Particular: a DIVINDADE retém o IVA da venda e entrega-o ao Estado. Recebe 80% do preço sem IVA.'
+      : precisaFiscal
+        ? 'ENI/empresa: recebe a sua parte com o IVA da venda incluído e é o autor quem entrega esse IVA ao Estado. A DIVINDADE fica com 20% sobre o preço sem IVA.'
+        : '';
+  }
+  tipoAutor.addEventListener('change', atualizarTipo);
+  atualizarTipo();
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var dados = new FormData(form);
+    var corpo = {
+      nome: String(dados.get('nome') || '').trim(),
+      email: String(dados.get('email') || '').trim(),
+      pais: String(dados.get('pais') || '').trim() || null,
+      tipo_autor: String(dados.get('tipo_autor') || '').trim(),
+      nome_fiscal: String(dados.get('nome_fiscal') || '').trim() || null,
+      nif: String(dados.get('nif') || '').trim() || null,
+      confirmacao_tipo_autor: dados.get('confirmacao_tipo_autor') === 'on',
+      periodo_pagamento: String(dados.get('periodo_pagamento') || '').trim(),
+      paypal_email: String(dados.get('paypal_email') || '').trim(),
+      confirmacao_paypal: dados.get('confirmacao_paypal') === 'on',
+      titulo_obra: String(dados.get('titulo_obra') || '').trim(),
+      tipo: String(dados.get('tipo') || '').trim() || null,
+      lingua: String(dados.get('lingua') || '').trim() || null,
+      sinopse: String(dados.get('sinopse') || '').trim() || null,
+      bio: String(dados.get('bio') || '').trim() || null,
+      website: String(dados.get('website') || ''),
+      consentimento: dados.get('consentimento') === 'on'
+    };
+    botao.disabled = true;
+    estado.textContent = 'A enviar…';
+    fetch('https://divindade-vendas.hocorporation.workers.dev/autores/registo', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(corpo)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { r: r, d: d }; });
+    }).then(function (x) {
+      var r = x.r, d = x.d;
+      if (r.status === 202) {
+        var emailRegisto = corpo.email;
+        form.reset(); atualizarTipo();
+        var c = d.confirmacao || {};
+        var caixa = document.getElementById('confirmacao');
+        caixa.hidden = false;
+        caixa.innerHTML = '';
+        var h = document.createElement('h3'); h.textContent = '✅ ' + (c.titulo || 'Registo de Autor confirmado');
+        var p1 = document.createElement('p'); p1.textContent = c.mensagem || 'Registo concluído.';
+        var p2 = document.createElement('p'); p2.textContent = 'Email do registo: ' + emailRegisto
+          + (d.periodo_pagamento_rotulo ? ' · Pagamento automático: ' + d.periodo_pagamento_rotulo : '')
+          + (d.paypal_email_mascarado ? ' · PayPal: ' + d.paypal_email_mascarado : '')
+          + (d.proximo_pagamento_at ? ' · Próximo pagamento previsto: ' + String(d.proximo_pagamento_at).slice(0, 10) : '');
+        caixa.append(h, p1, p2);
+        if (c.proximos_passos && c.proximos_passos.length) {
+          var ol = document.createElement('ol');
+          c.proximos_passos.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.append(li); });
+          caixa.append(ol);
+        }
+        if (c.painel_url) {
+          var p3 = document.createElement('p');
+          var a = document.createElement('a'); a.href = c.painel_url; a.textContent = 'Abrir o painel do autor';
+          p3.append(a); caixa.append(p3);
+        }
+        estado.textContent = 'Registo de Autor confirmado. Guarde esta confirmação.';
+        caixa.focus();
+      } else if (r.status === 429) {
+        estado.textContent = 'Demasiadas tentativas. Aguarde um pouco e tente outra vez, ou fale no WhatsApp.';
+      } else if (r.status === 503) {
+        estado.textContent = 'Registo temporariamente fechado. Fale connosco no WhatsApp.';
+      } else {
+        estado.textContent = 'Verifique nome, email, tipo de autor, dados fiscais, período de pagamento, email PayPal, título e consentimentos e tente outra vez.';
+      }
+    }).catch(function () {
+      estado.textContent = 'Sem ligação ao registo. Fale connosco no WhatsApp.';
+    }).finally(function () {
+      botao.disabled = false;
+      if (document.getElementById('confirmacao').hidden) estado.focus();
+    });
+  });
+})();
+</script>
+</body>
+</html>
