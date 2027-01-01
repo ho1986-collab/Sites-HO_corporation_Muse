@@ -28,4 +28,4 @@ document.getElementById('exportar').addEventListener('click',function(){var d=le
  Object.keys(d).forEach(function(e){var v=d[e];linhas.push([e,v.contactos,v.propostas,v.vendas,v.receita].join(','))});
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([linhas.join('\n')],{type:'text/csv'}));a.download='dashboard-ho.csv';a.click();});
 mostrar();
-</script><footer>© Grupo HO Corporation · <a href="../contactos/">Contactos</a> · WhatsApp +351 911 168 607 · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de venda</a></footer><script defer src="../assets/analytics.js"></script></body></html>
+</script><footer>© <a href="../">Grupo HO Corporation</a> · <a href="../contactos/">Contactos</a> · WhatsApp +351 911 168 607 · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de venda</a></footer><script defer src="../assets/analytics.js"></script></body></html>
