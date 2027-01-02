@@ -28,6 +28,13 @@
 <p>Não envie o livro completo nesta fase. Nunca ceda direitos sem contrato escrito.</p>
 </section>
 <section class="card">
+<h2>Exemplo de repartição por venda</h2>
+<p>O preço de venda (PVP) inclui IVA de 6%. A repartição de 80% para o autor e 20% para a DIVINDADE aplica-se ao preço sem IVA. Indique um PVP para ver o exemplo:</p>
+<label>PVP (IVA incluído) €<input id="pvp-exemplo" inputmode="decimal" value="10,00"></label>
+<div id="calculo-exemplo" aria-live="polite"></div>
+<p>Valores de exemplo por venda, com arredondamento aos cêntimos. As condições finais constam do contrato escrito; esta simulação não ativa pagamento automático.</p>
+</section>
+<section class="card">
 <h2>Registo de Autor</h2>
 <form id="registo-autor" novalidate>
 <label>Nome completo *<input name="nome" required maxlength="120" autocomplete="name"></label>
@@ -49,6 +56,22 @@
 <p><a href="../loja-divindade/">Ver a loja DIVINDADE</a> · <a href="../">← Início</a></p>
 </main>
 <footer>© <a href="../">Grupo HO Corporation</a> · <a href="../contactos/">Contactos</a> · <a href="https://wa.me/351911168607" target="_blank" rel="noopener">WhatsApp +351 911 168 607</a> · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de venda</a><br><nav aria-label="Redes sociais DIVINDADE">Instagram <a href="https://www.instagram.com/hocorp.divindade/" target="_blank" rel="noopener">@hocorp.divindade</a> · TikTok <a href="https://www.tiktok.com/@divindade2024" target="_blank" rel="noopener">@divindade2024</a></nav></footer>
+<script>
+(function(){
+  var campo=document.getElementById('pvp-exemplo'), caixa=document.getElementById('calculo-exemplo');
+  function eur(n){return n.toFixed(2).replace('.',',')+' €';}
+  function calcular(pvp){var total=Math.round(pvp*100)/100;var iva=Math.round((total-total/1.06)*100)/100;var base=Math.round((total-iva)*100)/100;var autor=Math.round(base*0.80*100)/100;var divindade=Math.round((base-autor)*100)/100;return{total:total,iva:iva,base:base,autor:autor,divindade:divindade};}
+  function mostrar(){var pvp=Number(String(campo.value||'').trim().replace(',','.'));var exemplo=!(pvp>0);var c=calcular(exemplo?10:pvp);
+    caixa.innerHTML='<table><tbody>'
+    +'<tr><td>PVP (IVA incluído)</td><td>'+eur(c.total)+'</td></tr>'
+    +'<tr><td>IVA (6%)</td><td>'+eur(c.iva)+'</td></tr>'
+    +'<tr><td>Preço sem IVA</td><td>'+eur(c.base)+'</td></tr>'
+    +'<tr><td>Autor (80% sem IVA)</td><td>'+eur(c.autor)+'</td></tr>'
+    +'<tr><td>DIVINDADE (20% sem IVA)</td><td>'+eur(c.divindade)+'</td></tr>'
+    +'</tbody></table>'+(exemplo?'<p>Exemplo com PVP de 10,00 €.</p>':'');}
+  campo.addEventListener('input',mostrar); mostrar();
+})();
+</script>
 <script defer src="../assets/analytics.js"></script>
 <script>
 (function () {
